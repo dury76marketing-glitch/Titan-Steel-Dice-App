@@ -1,0 +1,6 @@
+**/node_modules
+**/dist
+**/.git
+standalone/snapshots
+**/data
+verification
