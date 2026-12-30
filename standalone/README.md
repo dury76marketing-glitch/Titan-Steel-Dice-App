@@ -20,3 +20,10 @@ Open / for the game, /views for private reporting, /health for health. Initial P
 Use the repository-root Dockerfile and railway.json; provision a persistent volume mounted at /data, one replica and HTTPS. The server refuses to start on Railway without the expected volume. See the accompanying deployment instructions. Do not copy a live SQLite database without an appropriate SQLite backup. Existing Base44 analytics data is not included in the exported source; existing browser saves are bound to their origin.
 
 Cookieless visitor counts are observed page loads, not people. No user identity is persisted; retention/new/returning people metrics are unavailable. Keep analytics disabled (ANALYTICS_ENABLED=false) where the collection has not been approved. The private dashboard uses an admin-only session cookie. See instructions for verification and limitations.
+
+
+## V2.1 production analytics
+Railway requires private DATABASE_URL. SQLite remains a local legacy/test
+fallback only; a deployed Railway instance cannot silently revert to SQLite.
+See root TITAN_STEEL_V2.1_RAILWAY_DEPLOYMENT.txt for owner-controlled staging,
+snapshot migration, country database refresh, CDN, verification and rollback.

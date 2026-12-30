@@ -16,7 +16,7 @@ export function track(type,key,b){
  try{if(type!=="presence")lastActivity=Date.now();ensureSession();const e={id:uuid(),type,at:Date.now()};if(key!==undefined)e.key=String(key);if(b)e.battle=b;
  queue.push(e);if(queue.length>150)queue.shift();schedule();}catch{/* never block gameplay */}
 }
-function schedule(){if(timer!==null)return;timer=setTimeout(()=>{timer=null;void flush();},backoff>10000?backoff:1500);}
+function schedule(){if(timer!==null)return;timer=setTimeout(()=>{timer=null;void flush();},backoff>10000?backoff+Math.random()*2000:1500+Math.random()*1500);}
 function environment(){
  const ua=navigator.userAgent||"";
  return {device:/iPad|Tablet/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua))?"tablet":/Mobile|iPhone|Android/i.test(ua)?"mobile":"desktop",browser:/Edg/i.test(ua)?"Edge":/Firefox|FxiOS/i.test(ua)?"Firefox":/Chrome|CriOS/i.test(ua)?"Chrome":/Safari/i.test(ua)?"Safari":"Other",os:/iPhone|iPad/i.test(ua)?"iOS":/Android/i.test(ua)?"Android":/Windows/i.test(ua)?"Windows":/Mac/i.test(ua)?"macOS":/Linux/i.test(ua)?"Linux":"Other"};
@@ -35,8 +35,8 @@ async function flush(){
   const events=queue.slice(0,30),batch={batch:uuid(),visitor:v,session:s,lang:language,...environment(),events};
   const result=await viewsRequest({action:"ingest",token,batch});if(result.excluded){queue=[];enabled=false;return;}backoff=10000;
   if(enabled&&session===s){const ids=new Set(events.map(e=>e.id));queue=queue.filter(e=>!ids.has(e.id));}
- }catch(error){if(error.status===401)token="";if(error.status===400)queue=queue.slice(30);backoff=error.status===429?10000:Math.min(backoff*2,300000);}
- finally{sending=false;if(enabled&&queue.length&&timer===null)timer=setTimeout(()=>{timer=null;void flush();},backoff);}
+ }catch(error){if(error.status===401)token="";if(error.status===400)queue=queue.slice(30);backoff=Math.min(backoff*2,300000);}
+ finally{sending=false;if(enabled&&queue.length&&timer===null)timer=setTimeout(()=>{timer=null;void flush();},backoff+Math.random()*Math.min(10000,backoff));}
 }
 export function heartbeat(){
  if(!enabled||typeof document==="undefined"||document.hidden)return;

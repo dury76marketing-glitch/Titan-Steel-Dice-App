@@ -1,0 +1,6 @@
+PASS migration, duplicate dedupe, signing key, expense, six period reports and comparison parity
+PASS server-only country attribution, idempotent retry, PIN change, restart and idempotent migration
+PASS offline country lookup and explicit proxy trust boundary
+PASS old-record purge recomputes incremental rollups and preserves remaining country
+PASS DST repeated hour preserves current counts and withholds misleading growth comparison
+PASS migration fails closed when original SQLite snapshot changes

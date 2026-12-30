@@ -1,6 +1,6 @@
 {
   "name": "titan-steel-dice",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,10 +8,13 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "build": "vite build",
+    "build": "vite build && node prepare-static.mjs",
     "start": "node server.js"
   },
   "dependencies": {
+    "@ip-location-db/dbip-country-mmdb": "^2.3.2026060120",
+    "maxmind": "^5.1.1",
+    "pg": "^8.23.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

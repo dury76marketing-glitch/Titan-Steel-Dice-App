@@ -1,3 +1,10 @@
+## V2.1 — Commercial scalability and country analytics (release candidate)
+- PostgreSQL analytics backend with durable microbatched deduplication, server-controlled country codes, incremental visitor-day, five-minute presence, session and battle summaries, indexed report queries, and bounded admission. Existing SQLite history migrates with snapshot fingerprint and preserved PIN, signing key and expenses.
+- /views country table, top-country chart, live observed counts, shares and country CSV. Local database lookup only; raw IP is not stored in analytics or sent to external providers. Historical unknowns remain unknown.
+- Precompressed Brotli/Gzip static assets, streaming and ETag validation, CDN-ready public asset caching, private no-store/API. Client jittered retry.
+- All existing gameplay, artwork, 14 languages, Learn Mode, ATOM HELPS and battle storage preserved. No new customer-facing workflow, consent banner or AI/voice calls.
+- Local benchmark: 50,000 paced synthetic visitors; 100,001 telemetry commits; 1 million synthetic historical records report successfully. Not a real 50,000-browser Railway soak. See V2.1 verification and deployment documentation.
+
 ## V1.10.5 — LEARN-04 reading-first learning
 - Ten-point Game Basics as a direct startup option. Four progressive levels, twelve reading-first lessons, 36 question-only checks including all 26 original quizzes and ten new checks. Immediate explanatory feedback; no mandatory simulated rolls or practice controls.
 - 14 local launch languages, Arabic RTL. Relevant original V1.24 art only: 6 introductory, 12 explanation and 10 question placements; otherwise text only. Existing artwork and Atom content preserved.

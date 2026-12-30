@@ -76,7 +76,7 @@ export function sanitizeBatch(x,now){
 export function normalizeRows(rows){
  const seen=new Set(),out=[];
  for(const row of rows){let batch;try{batch=JSON.parse(row.payload);}catch{continue;}
- for(const e of batch.events||[]){const key=batch.visitor+":"+e.id;if(seen.has(key))continue;seen.add(key);out.push({...e,visitor:batch.visitor,session:batch.session,lang:batch.lang,device:batch.device,browser:batch.browser,os:batch.os});}}
+ for(const e of batch.events||[]){const key=batch.visitor+":"+e.id;if(seen.has(key))continue;seen.add(key);out.push({...e,visitor:batch.visitor,session:batch.session,lang:batch.lang,device:batch.device,browser:batch.browser,os:batch.os,country:"ZZ"});}}
  return out.sort((a,b)=>a.at-b.at);
 }
 const bump=(obj,key,n=1)=>{obj[key]=(Object.hasOwn(obj,key)?obj[key]:0)+n;};
@@ -109,12 +109,12 @@ export function report(rows,expenses,period,now,from,to){
  const includedSessionLast=new Map();for(const e of subset)includedSessionLast.set(e.visitor+":"+e.session,e.at);
  const starts=[...battles.values()].filter(x=>within(x.start)), ends=[...battles.values()].filter(x=>within(x.complete)), resumed=subset.filter(e=>e.type==="battle_resume");
  const visits=[...firstSession].filter(([,at])=>within(at));
- const breakdown={lang:{},device:{},browser:{},os:{},factions:{},editions:{},mode:{},tracker:{},learn:{},atom:{},expense:{}};
+ const breakdown={lang:{},device:{},browser:{},os:{},country:{},factions:{},editions:{},mode:{},tracker:{},learn:{},atom:{},expense:{}};
  const daily={},monthly={},monthlyUsers={},monthlyBattleStarts={},monthlyBattleCompleted={},monthVisitors=new Map(),peopleFirst=new Map(),dayVisitors=new Map(),hours=Array(24).fill(0),heat=Array.from({length:7},()=>Array(24).fill(0)), buckets=new Map();
  for(const e of subset)if(!peopleFirst.has(e.visitor))peopleFirst.set(e.visitor,e);
- for(const e of peopleFirst.values())for(const k of ["lang","device","browser","os"])bump(breakdown[k],e[k]);
- for(const [k,at] of visits){const d=day(at),p=clock.formatToParts(new Date(at)),h=Number(p.find(x=>x.type==="hour").value),w=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(p.find(x=>x.type==="weekday").value);hours[h]++;if(w>=0)heat[w][h]++;const item=daily[d]??={visits:0,users:0,new:0,starts:0,completed:0,peak:0};item.visits++;bump(monthly,d.slice(0,7));}
- for(const e of subset){const d=day(e.at),ds=dayVisitors.get(d)||new Set();ds.add(e.visitor);dayVisitors.set(d,ds);const month=d.slice(0,7),ms=monthVisitors.get(month)||new Set();ms.add(e.visitor);monthVisitors.set(month,ms);const item=daily[d]??={visits:0,users:0,new:0,starts:0,completed:0,peak:0};if(e.type==="presence"){const k=d+":"+Math.floor(e.at/LIVE_MS);const s=buckets.get(k)||new Set();s.add(e.visitor);buckets.set(k,s);}
+ for(const e of peopleFirst.values())for(const k of ["lang","device","browser","os","country"])bump(breakdown[k],e[k]);
+ for(const [k,at] of visits){const d=day(at),p=clock.formatToParts(new Date(at)),h=Number(p.find(x=>x.type==="hour").value),w=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(p.find(x=>x.type==="weekday").value);hours[h]++;if(w>=0)heat[w][h]++;const item=daily[d]??={visits:0,users:0,new:null,starts:0,completed:0,peak:0};item.visits++;bump(monthly,d.slice(0,7));}
+ for(const e of subset){const d=day(e.at),ds=dayVisitors.get(d)||new Set();ds.add(e.visitor);dayVisitors.set(d,ds);const month=d.slice(0,7),ms=monthVisitors.get(month)||new Set();ms.add(e.visitor);monthVisitors.set(month,ms);const item=daily[d]??={visits:0,users:0,new:null,starts:0,completed:0,peak:0};if(e.type==="presence"){const k=d+":"+Math.floor(e.at/LIVE_MS);const s=buckets.get(k)||new Set();s.add(e.visitor);buckets.set(k,s);}
  if(e.type.startsWith("lesson")||e.type.startsWith("learn")||e.type==="basics")bump(breakdown.learn,e.type+(e.key?":"+e.key:""));
  if(e.type.startsWith("atom")){bump(breakdown.atom,e.type+(e.key?":"+e.key:""));if(e.type==="atom_question")bump(breakdown.atom,e.key==="build"||e.key?.startsWith("build-")?"construction questions":"gameplay questions");if(e.type==="atom_page")bump(breakdown.atom,[5,6,7,8].includes(Number(e.key))?"construction page views":"gameplay page views");}}
  for(const [k,s] of buckets){const d=k.slice(0,10);daily[d].peak=Math.max(daily[d].peak,s.size);}
@@ -122,7 +122,7 @@ export function report(rows,expenses,period,now,from,to){
  for(const x of starts){daily[day(x.start)].starts++;bump(monthlyBattleStarts,day(x.start).slice(0,7));bump(breakdown.mode,x.mode);bump(breakdown.tracker,x.tracker);x.editions.forEach(v=>bump(breakdown.editions,v));x.factions.forEach(v=>bump(breakdown.factions,v));}
  for(const x of ends){daily[day(x.complete)].completed++;bump(monthlyBattleCompleted,day(x.complete).slice(0,7));}
  for(const [m,vs] of monthVisitors)monthlyUsers[m]=vs.size;
- if(diff(b,a)<=3660){for(let d=a;d<=b&&d<=day(now);d=shift(d,1)){daily[d]??={visits:0,users:0,new:0,starts:0,completed:0,peak:0};const m=d.slice(0,7);monthly[m]??=0;monthlyUsers[m]??=0;monthlyBattleStarts[m]??=0;monthlyBattleCompleted[m]??=0;}}
+ if(diff(b,a)<=3660){for(let d=a;d<=b&&d<=day(now);d=shift(d,1)){daily[d]??={visits:0,users:0,new:null,starts:0,completed:0,peak:0};const m=d.slice(0,7);monthly[m]??=0;monthlyUsers[m]??=0;monthlyBattleStarts[m]??=0;monthlyBattleCompleted[m]??=0;}}
  const costs=expenses.filter(e=>e.date>=a&&e.date<=b);let cents=0;for(const e of costs){cents+=e.cents;bump(breakdown.expense,e.category,e.cents);}
  let endAt=Math.min(now,localEnd(b));
  if(cutoff&&b!==day(now)){while(wall.format(endAt)>cutoff&&day(endAt)===b)endAt-=60000;}

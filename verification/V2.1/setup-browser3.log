@@ -1,0 +1,30 @@
+PASS 360 fresh shows setup, not dice
+PASS 360 missing factions block start
+PASS 360 setup no horizontal page overflow
+PASS 360 all factions and editions persisted
+PASS 360 all five card images loaded
+PASS 360 battle no horizontal overflow
+PASS 360 opponent damage recorded on correct team
+PASS 360 resume preserves prior battle
+PASS 360 no page errors
+PASS 390 fresh shows setup, not dice
+PASS 390 missing factions block start
+PASS 390 setup no horizontal page overflow
+PASS 390 all factions and editions persisted
+PASS 390 all five card images loaded
+PASS 390 battle no horizontal overflow
+PASS 390 opponent damage recorded on correct team
+PASS 390 resume preserves prior battle
+PASS 390 no page errors
+PASS 1440 fresh shows setup, not dice
+PASS 1440 missing factions block start
+PASS 1440 setup no horizontal page overflow
+PASS 1440 all factions and editions persisted
+PASS 1440 all five card images loaded
+PASS 1440 battle no horizontal overflow
+PASS 1440 opponent damage recorded on correct team
+PASS 1440 resume preserves prior battle
+PASS 1440 no page errors
+PASS Physical mode still has no army cards
+PASS Cancel replacement retains old battle
+PASS Existing physical save can start a digital battle

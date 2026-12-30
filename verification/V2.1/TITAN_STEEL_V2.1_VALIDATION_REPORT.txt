@@ -1,0 +1,37 @@
+TITAN STEEL V2.1 — COMMERCIAL SCALABILITY VALIDATION REPORT
+31 December 2026 | Local release candidate, not deployed
+
+BASELINE: exact previous V2.0 release archive SHA256 081f06a482d2af434c29987e61f9e0f6dc138891596ae040a0eee3aca945f471; verified GitHub/Railway commit 53ea129858b8689e4db95a67d97c8da4b927dfb8.
+
+IMPLEMENTED
+- Private PostgreSQL 18-compatible backend, pool of 16 connections, bounded queue (2,000 requests), up to 200 batches per single SQL commit, request acknowledgement only after commit; event-level unique deduplication. No SQLite fallback on Railway.
+- Snapshot-fingerprinted, resumable SQLite migration; preserves legacy normalized telemetry, expenses, configured PIN, signing key and non-expired auth records. Existing country data is Unknown, never guessed. Legacy source remains read-only.
+- Incremental visitor-day, five-minute presence, sessions, live presence and battle summaries. Indexed period-specific SQL reporting, consistent read transactions, 30s bounded report cache; no full-history JS scan or 100k batch cliff. DST partial-day comparison suppressed on transition days.
+- Fair per-identity rate limiting, separate token/ingest ceilings (100k/120k per minute; 2,000 per second per action), optional trusted-network source admission, retry jitter/backoff. One app replica initial configuration; multi-replica rate coordination not certified.
+- Country-level table, top 20 country bars, estimated live visitor country counts, selected-period counts/share and country CSV. Local DB-IP country lookup only; no external geo API. Server-controlled code, client-supplied country ignored. No raw IP or device fingerprint persisted by analytics; page-load IDs ephemeral, no visitor cookie or personal identity claims.
+- Streaming static delivery, Brotli/Gzip precompression, immutable hashed JS/CSS, ETags, bounded cache for stable artwork, no-store on HTML /views and API. CDN-ready, actual Railway CDN activation pending owner approval.
+- Gameplay, Learn Mode, ATOM HELPS, 14 locales, saved battles and artwork remain unchanged. No paid runtime services/AI/voice. Existing owner-facing analytics interface remains English.
+
+TEST RESULTS
+418/418 Node regression tests. 25/25 setup rendered, 883/883 visual rendered, 1709/1709 Learn-04 rendered checks. 68/68 actual Chromium reported PASS groups: 1 country dashboard + 13 analytics + 30 setup + 19 general regression + 1 complete Learn path + 4 visual/mobile. Initial Chromium launcher unavailable; recovered local isolated compatible launcher and re-ran all listed browser suites successfully.
+Standalone production build passes. Production-only npm ci runtime copy test passes. Docker daemon not available, so exact Docker container build and live Railway deployment not executed. Root Base44 platform build not run, because Railway standalone is deployment target.
+Actual PostgreSQL 18.7 fixture: SQLite import, six report-period comparisons, existing changed PIN/cookie, expenses, deduplication, server-controlled country, migration restart, purge consistency, DST repeated-hour correction, altered source snapshot refusal all pass.
+Actual HTTP server: 2,236,255 raw main JS bytes vs 595,746 Brotli and 716,096 gzip; Brotli ~73.4% less; ETag 304, private no-store, server country and PIN verified.
+
+LOCAL LOAD TEST: 128 CONCURRENT WORKERS MAX; VIRTUAL TIMESTAMPS PACED OVER 60s COLD + 120s HEARTBEAT WINDOWS; ACTUAL HANDLER, HMAC, POSTGRESQL COMMITS. NO PRODUCTION ACCESS.
+Users | token accepted | ingests accepted | total seconds | p95 handler ms | report ms | app peak RSS MiB
+1,000 | 1,000 | 2,000 | 1.42 | 101.42 | 74.5 | 94.9
+5,000 | 5,000 | 10,000 | 6.95 | 112.49 | 216.3 | 136.0
+10,000 | 10,000 | 20,000 | 10.25 | 79.40 | 156.9 | 190.9
+50,000 | 50,000 | 100,001 | 50.69 | 78.80 | 1002.0 | 240.6
+All submitted token and telemetry operations accepted in each paced scenario. At 50k, report returns 50k observed page loads/live, 10k each in five synthetic countries, with 100,001 durable events.
+History-size test: 1,000,000 synthetic rows seeded directly via SQL and corresponding incremental summaries, not through the public API; 50,000 visitors, peak 50,000, exact report returned in 889.3ms; database size 413390527 bytes.
+
+UNVERIFIED / REMAINING STAGING GATES
+- No 50k real concurrent web browsers, WAN/TLS, actual Railway volume IOPS, regional latency, production proxy trust, CDN hit ratio or 24h sustained production-equivalent soak verified. Local timing is host-specific; no guarantee of production capacity.
+- DB-IP Lite default June 2026 data is approximate; npm data package deprecated. Refresh to current licensed data at deployment via VIEWS_COUNTRY_MMDB and maintain regular updates; attribution shown in dashboard.
+- Country is approximate network connection; VPNs and proxies can distort it. No collection of real names or tracking of individual people. Platform network logs may retain IPs. Privacy/legal review still required before commercial marketing.
+- Raw history remains retained to avoid loss. 1m synthetic rows ~413MB, theoretical 36m heartbeats/day at 50k continuous active sessions (approximately 15GB/day at this synthetic density, before WAL/backups). Confirm retention/archival budget and soak before promising sustained 50k capacity. Only hourly cleanup of expired auth and stale live state; old raw telemetry removal explicit.
+- V2.0 live app, GitHub main and Railway config untouched; no Postgres production service provisioned, no additional costs incurred. Actual migration and cutover require approval and a consistently frozen source database.
+
+DECISION: locally validated V2.1 candidate is ready for controlled staging and approved cutover procedure, not unconditional 50,000-user commercial certification.

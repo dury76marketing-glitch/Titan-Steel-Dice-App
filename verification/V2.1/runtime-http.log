@@ -1,0 +1,2 @@
+PASS HTTP streaming, precompression, cache validation, private /views no-store {"raw":2236255,"brotli":595746,"gzip":716096}
+PASS real HTTP PostgreSQL telemetry, country override rejection, PIN-protected country reporting

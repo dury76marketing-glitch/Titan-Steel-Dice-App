@@ -1,0 +1,132 @@
+TITAN STEEL V2.1 — COMMERCIAL SCALABILITY EDITION
+Owner-controlled rollout | PostgreSQL + country analytics + asset optimization
+
+STATUS
+This is a tested local release candidate, not an already deployed update.
+The live V2.0 GitHub main branch and Railway service were not changed.
+The owner must authorize the actual provision/deployment. Do not copy
+this ZIP directly into an auto-deploying main branch before staging.
+
+TARGET ARCHITECTURE
+Existing app: dury76marketing-glitch/Titan-Steel-Dice-App (GitHub)
+Verified V2.0 reference commit: 53ea129858b8689e4db95a67d97c8da4b927dfb8
+Existing Railway app service, one replica; one new PostgreSQL service.
+No Redis, AI providers, speech providers, or external analytics services.
+Keep the existing /data SQLite volume mounted through the migration.
+Do not delete or resize the existing volume as part of this upgrade.
+
+A. STAGING AND PROVISIONING (AFTER OWNER APPROVAL)
+1. Create a non-production branch and separate Railway staging environment
+   with a fresh, private PostgreSQL database. Never point a staging load
+   test at production or clone production analytics into load tests.
+2. Connect the app to the release branch; configure DATABASE_URL as the
+   Railway reference variable to that environment's PostgreSQL private URL,
+   e.g. ${{Postgres.DATABASE_URL}} (actual service name may differ).
+   Do not paste credentials into source, GitHub, build args, or reports.
+3. For staging with a fresh database and no legacy SQLite:
+   VIEWS_MIGRATE_SQLITE=false (or omit).
+   Keep one replica. Do not add a public TCP proxy to PostgreSQL or app.
+4. For country lookup, verify the Railway public edge overwrites X-Real-IP
+   and that every private-network workload capable of reaching the app is
+   trusted. Then set VIEWS_TRUST_RAILWAY_PROXY=true.
+   Do not trust arbitrary forwarded headers on direct/private traffic.
+   If verification fails or trust is disabled, use Unknown (ZZ) rather than
+   accepting client-controlled country data.
+   Railway references:
+   https://station.railway.com/questions/trusted-x-real-ip-guarantees-and-private-fde0d3a5
+   https://docs.railway.com/networking/edge-networking
+5. The bundled offline DB-IP Lite country dataset is dated June 2026.
+   The package publisher marked that npm dataset package deprecated.
+   It works offline and is CC-BY-4.0; the dashboard includes attribution.
+   Before public marketing, refresh with the latest legitimately obtained
+   DB-IP Lite country MMDB dataset (https://db-ip.com/db/download/ip-to-country-lite).
+   Set VIEWS_COUNTRY_MMDB to an absolute file path in the runtime image
+   or mounted private directory. No runtime third-party IP lookup.
+   Check the source/license and update regularly. No raw IPs stored by
+   analytics; platform network logs may retain IPs under platform policy.
+   Country is approximate network location, not identity or nationality.
+6. Test /health, physical and digital startup, reload, Expert, Learn Mode,
+   Atom, all locale resources, /views login, country rows/CSV, expense
+   operations, no banner, no speech/AI calls, no cached private data.
+   Default PIN works only if owner never changed it; change PIN before
+   public launch. No login friction added to gameplay.
+
+B. PRODUCTION CUTOVER
+7. Schedule a short controlled maintenance window with owner. Preserve
+   backups of the complete SQLite database on the original volume
+   (including WAL state using a consistent SQLite backup or frozen snapshot).
+   Freeze all V2.0 analytics writers and admin edits before copying;
+   do not allow overlapping old/new writes. V2.0 ANALYTICS_ENABLED=false
+   can be used to suspend telemetry while retaining gameplay; note this
+   creates a temporary telemetry gap. Confirm the snapshot is stable.
+8. Provision exactly one PRIVATE Railway PostgreSQL service in production.
+   Set DATABASE_URL via reference, retain VIEWS_DATA_DIR=/data and original
+   mount. Set VIEWS_MIGRATE_SQLITE=true for the first V2.1 start, and
+   VIEWS_TRUST_RAILWAY_PROXY=true only after ingress verification.
+   Existing changed PIN and signing secret must remain in the database.
+9. Only after approval, publish the reviewed release commit to main and
+   deploy the V2.1 service. Railway deployment readiness timeout is 600s
+   to allow migration. Initial import is transactional in bounded chunks,
+   deduplicated by visitor/event ID, records a SQLite content fingerprint,
+   retains expenses/PIN/revocations/signing configuration, and rejects a
+   changed source snapshot or conflicting signing key. A restart can resume
+   an interrupted import with the same snapshot. No silent empty fallback.
+10. Validate on the live service with minimal owner-only checks (not load):
+    PostgreSQL migration marker ts_views_migration id sqlite-v2.0,
+    source row count, normalized unique event count, prior historical
+    totals and expenses, PIN access, current countries, reload behavior.
+    All legacy country records are intentionally Unknown; no backdating.
+    Preserve the old volume and verified backup until sign-off.
+    After verified migration, set VIEWS_MIGRATE_SQLITE=false; the startup
+    guard refuses un-migrated SQLite history. Re-enable analytics if frozen.
+11. In Railway Settings > Edge, enable CDN caching for the app. Use HTML
+    caching Never, honor Cache-Control, purge ALL static cache on each
+    deployment (stable artwork URLs require invalidation).
+    Only static assets should be cached; /views, /, /index.html and all
+    API responses must be no-store. Check compression and ETag, x-cache HIT
+    on a second asset request, and x-cache DYNAMIC on /views/API.
+    Railway CDN docs: https://docs.railway.com/networking/cdn
+12. Set cost/CPU/RAM/database storage/latency/429/5xx alerts and configure
+    PostgreSQL backups as supported by the actual Railway plan.
+    Start with one app and one database; do not horizontally scale the
+    app until admission/auth coordination is made replica-aware and tested.
+    No extra paid services by default.
+
+C. ROLLBACK / DATA INTEGRITY
+- Before accepting V2.1 traffic, roll back to verified V2.0 and untouched
+  SQLite snapshot if migration fails. Do not delete the destination blindly.
+- After V2.1 accepts real writes, reverting to the old SQLite alone would
+  omit all post-cutover data. Freeze traffic and export/reconcile PostgreSQL
+  history, expenses and PIN before any rollback; preserve both stores.
+  Prefer forward-fix. There is deliberately no silent dual-writer or
+  reverse migration that could create inconsistent history.
+- No destructive schema or original SQLite file changes during import.
+
+D. VALIDATION / CAPACITY BOUNDARIES
+- Local real PostgreSQL 18.7 used for migration, ingestion and reporting.
+- Reproduce with TITAN_TEST_DATABASE_URL pointing ONLY to a disposable
+  loopback PostgreSQL cluster; scripts create/drop randomly named databases.
+  cd standalone; npm ci; npm test; npm run build
+  node tests/postgres21.integration.mjs
+  node tests/postgres21.load.mjs
+  node tests/postgres21.history.mjs
+  Browser tests require Playwright/Chromium and isolated app/server.
+- 50,000 synthetic visitors paced across logical windows, max 128 worker
+  operations; not 50,000 simultaneous real browsers or 24h Railway soak.
+  Deliberate 2,000 requests/s per-action protection throttles extreme
+  instantaneous spikes. Clients retry with jitter and limited queue.
+- Raw telemetry is retained for historical accuracy. Incremental visitor-day,
+  five-minute presence, session and battle summaries reduce report work.
+  Expired live-presence/auth artifacts cleaned hourly; old-record removal
+  remains explicit (200 events per action, only older than 400 days).
+  No automatic historical deletion. Sustained 50k users can mean very large
+  database growth (1m test events ~413MB; theoretical 36m heartbeats/day
+  at 50k active 24/7, ~15GB/day at that synthetic density before WAL/backups).
+  Agree a long-term retention/archival budget BEFORE sustained global
+  traffic; keep exact history unless owner approves a defined retention plan.
+- Database costs and real Railway IOPS/network vary. Staging WAN, proxy trust,
+  current DB-IP refresh, 24-hour soak and deployment verification are
+  release gates; do not claim formal 50k Railway production certification.
+- Review privacy disclosure and applicable legal obligations before
+  commercial marketing; the existing cookieless design and no banner are
+  preserved, not a blanket legal exemption.

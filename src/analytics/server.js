@@ -37,11 +37,19 @@ async function signingSecret(db,scope){
 // This custom PIN gate uses no Base44 user accounts. Private entity access is confined
 // to this server module, and a signed visitor token grants only validated append access.
 const locks=new Map(), throttle=new Map(), bursts=new Map(), cache=new Map();
+const scalable=new Map();
+function admit(scope,key,now,window,max){
+ let m=scalable.get(scope);if(!m){m={keys:new Map(),sweep:now};scalable.set(scope,m);}
+ if(now-m.sweep>=60000){for(const [k,v] of m.keys)if(now>=v.end)m.keys.delete(k);m.sweep=now;}
+ let v=m.keys.get(key);
+ if(!v||now>=v.end){if(!v&&m.keys.size>=300000)return false;v={end:now+window,count:0};m.keys.set(key,v);}
+ return ++v.count<=max;
+}
 async function locked(key,fn){const previous=locks.get(key)||Promise.resolve();let release;const tail=new Promise(r=>{release=r;});locks.set(key,tail);await previous;try{return await fn();}finally{release();if(locks.get(key)===tail)locks.delete(key);}}
 function limited(key,now,interval){if(throttle.size>10000){for(const [k,v] of throttle)if(v<now-900000)throttle.delete(k);if(throttle.size>10000)return true;}if(throttle.has(key)&&now-throttle.get(key)<interval)return true;throttle.set(key,now);return false;}
 function burst(key,now,max){let b=bursts.get(key);if(!b||now-b.at>=60000){if(bursts.size>5000){for(const [k,v] of bursts)if(now-v.at>=60000)bursts.delete(k);if(bursts.size>5000)return true;}b={at:now,n:0};bursts.set(key,b);}return ++b.n>max;}
 function validExpense(x){return x&&dateOk(x.date)&&EXPENSE_CATEGORIES.includes(x.category)&&Number.isSafeInteger(x.cents)&&x.cents>0&&x.cents<=100000000&&typeof x.note==="string"&&x.note.length<=300;}
-export async function handleViews(request,{secret,initialPin,store,now=Date.now(),scope="default"}){
+export async function handleViews(request,{secret,initialPin,store,now=Date.now(),scope="default",country="ZZ",trustedSource=false}){
  const db=()=>store();
  if(request.method!=="POST")return json({error:"Method not allowed"},405);
  if(request.headers.get("origin")!==new URL(request.url).origin)return json({error:"Invalid origin"},403);
@@ -55,20 +63,31 @@ export async function handleViews(request,{secret,initialPin,store,now=Date.now(
  const admin=async()=>{const p=await verify(secret,getCookie(request),now);if(p?.kind!=="admin")return null;const cfg=await current();if(p.rev!==cfg.revision)return null;const revoked=await db().scan("ViewsRevocation",{nonce:p.nonce});return revoked.length?null:p;};
  const session=async(cfg)=>cookie(await sign(secret,{kind:"admin",rev:cfg.revision,exp:now+8*3600000,nonce:random()}),28800);
  try{
- if(body.action==="token"||body.action==="ingest"){
+ if((body.action==="token"||body.action==="ingest")&&!db().ingest){
   const source=await hmac(secret,"telemetry-source:"+(request.headers.get("cf-connecting-ip")||"unknown"));
   if(burst(scope+":telemetry-global",now,5000)||burst(scope+":telemetry:"+source,now,180))return json({error:"Slow down"},429);
  }
  if(body.action==="token"){
   if(!validId(body.visitor)||!validId(body.session))return json({error:"Invalid visitor"},400);
+  if(db().ingest){
+   if(!admit(scope,"token-global",now,60000,100000)||!admit(scope,"token-rate",now,1000,2000)||!admit(scope,"token:"+body.visitor+":"+body.session,now,60000,6))return json({error:"Slow down"},429,{"Retry-After":"10"});
+   if(trustedSource){const source=await hmac(secret,"telemetry-source:"+(request.headers.get("cf-connecting-ip")||"unknown"));if(!admit(scope,"source:"+source,now,60000,12000))return json({error:"Slow down"},429,{"Retry-After":"10"});}
+  }
   const a=await verify(secret,getCookie(request),now);if(a?.kind==="admin")return json({excluded:true});
   return json({token:await sign(secret,{kind:"visitor",visitor:body.visitor,session:body.session,exp:now+86400000})});
  }
  if(body.action==="ingest"){
+  if(db().ingest&&(!admit(scope,"ingest-global",now,60000,120000)||!admit(scope,"ingest-rate",now,1000,2000)))return json({error:"Slow down"},429,{"Retry-After":"10"});
   const a=await verify(secret,getCookie(request),now);if(a?.kind==="admin")return json({ok:true,excluded:true});
   const token=await verify(secret,body.token,now);if(token?.kind!=="visitor")return json({error:"Invalid token"},401);
   let batch;try{batch=sanitizeBatch(body.batch,now);}catch{return json({error:"Invalid telemetry"},400);}
   if(token.visitor!==batch.visitor||token.session!==batch.session)return json({error:"Invalid token"},401);
+  if(db().ingest){
+   if(!admit(scope,"ingest:"+batch.visitor+":"+batch.session,now,1000,2))return json({error:"Slow down"},429,{"Retry-After":"10"});
+   // Country comes only from the server at the trusted ingress, never the body.
+   batch.country=typeof country==="string"&&/^[A-Z]{2}$/.test(country)?country:"ZZ";
+   await db().ingest(batch);return json({ok:true});
+  }
   if(limited(scope+":ingest:"+batch.visitor+":"+batch.session,now,5000))return json({error:"Slow down"},429);
   // Append-only batches: reporting deduplicates all event identifiers, including retried batches.
   await db().create("ViewsBatch",{at:now,visitor:batch.visitor,session:batch.session,payload:JSON.stringify(batch)});
@@ -105,10 +124,18 @@ export async function handleViews(request,{secret,initialPin,store,now=Date.now(
   if(body.op==="delete")await db().remove("ViewsExpense",body.id);
   else if((body.op==="create"||body.op==="update")&&validExpense(body.expense)){const {date,category,cents,note}=body.expense;const v={date,category,cents,note};if(body.op==="create")await db().create("ViewsExpense",v);else await db().update("ViewsExpense",body.id,v);}
   else return json({error:"Invalid expense"},400);
-  cache.delete(scope);return json({ok:true});
+  cache.delete(scope);for(const k of cache.keys())if(k.startsWith(scope+":pg:"))cache.delete(k);return json({ok:true});
  }
  if(body.action==="report"){
   if(!PERIODS.includes(body.period)||(body.period==="custom"&&(!dateOk(body.from)||!dateOk(body.to)||body.from>body.to||body.to>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit"}).format(now))))return json({error:"Invalid period"},400);
+  if(db().report)return await locked(scope+":report",async()=>{
+   const key=scope+":pg:"+body.period+":"+(body.from||"")+":"+(body.to||"");
+   const saved=cache.get(key);if(saved&&now-saved.at<30000)return json(saved.report);
+   const report=await db().report(body.period,now,body.from,body.to);
+   // Limit cache to one report per scope, avoid accumulating custom ranges.
+   for(const k of cache.keys())if(k.startsWith(scope+":pg:"))cache.delete(k);
+   cache.set(key,{at:now,report});return json(report);
+  });
   const saved=await locked(scope+":report",async()=>{let saved=cache.get(scope);
   if(!saved||now-saved.at>30000){
    // Refresh immutable telemetry incrementally, with overlap for delayed writes.
@@ -124,6 +151,7 @@ export async function handleViews(request,{secret,initialPin,store,now=Date.now(
   if(body.confirm!=="PURGE"||!dateOk(body.before))return json({error:"Confirmation required"},400);
   const cutoff=Date.parse(body.before+"T00:00:00Z");
   if(cutoff>now-400*86400000)return json({error:"Only telemetry older than 400 days can be removed"},400);
+  if(db().purge){const r=await db().purge(cutoff);for(const k of cache.keys())if(k.startsWith(scope+":pg:"))cache.delete(k);return json(r);}
   const old=await db().scan("ViewsBatch",{at:{$lt:cutoff}});for(const r of old.slice(0,200))await db().remove("ViewsBatch",r.id);
   cache.delete(scope);return json({deleted:Math.min(old.length,200),remaining:Math.max(0,old.length-200)});
  }

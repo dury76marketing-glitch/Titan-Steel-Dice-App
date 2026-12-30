@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import {request} from "node:http";
+import {brotliDecompressSync} from "node:zlib";
+const root=process.env.TS_APP||"http://127.0.0.1:18751";
+if(new URL(root).hostname!=="127.0.0.1")throw Error("Loopback required");
+function get(path,headers={},method="GET"){return new Promise((ok,no)=>{const r=request(root+path,{method,headers},res=>{const chunks=[];res.on("data",b=>chunks.push(b));res.on("end",()=>ok({status:res.statusCode,headers:res.headers,bytes:Buffer.concat(chunks)}));});r.on("error",no);r.end();});}
+const home=await get("/");assert.equal(home.status,200);assert.equal(home.headers["cache-control"],"no-store");
+const js=home.bytes.toString().match(/src="(\/assets\/index-[^"]+\.js)"/)[1];
+const plain=await get(js),br=await get(js,{"accept-encoding":"br,gzip"}),gz=await get(js,{"accept-encoding":"br;q=0,gzip"});
+assert.equal(br.headers["content-encoding"],"br");assert.equal(gz.headers["content-encoding"],"gzip");assert.deepEqual(brotliDecompressSync(br.bytes),plain.bytes);assert.ok(br.bytes.length<plain.bytes.length*.4);
+assert.equal((await get(js,{"if-none-match":plain.headers.etag})).status,304);assert.equal((await get(js,{},"HEAD")).bytes.length,0);
+const art=await get("/titan/illustrations/learn03_movement.webp");assert.match(art.headers["cache-control"],/public, max-age=86400/);assert.equal((await get("/titan/illustrations/learn03_movement.webp",{"if-none-match":art.headers.etag})).status,304);
+assert.equal((await get("/views")).headers["cache-control"],"no-store");assert.equal((await get("/static-manifest.json")).status,404);
+console.log("PASS HTTP streaming, precompression, cache validation, private /views no-store",JSON.stringify({raw:plain.bytes.length,brotli:br.bytes.length,gzip:gz.bytes.length}));
+const post=async(body,headers={})=>fetch(root+"/api/public-routes/views",{method:"POST",headers:{origin:root,"content-type":"application/json",...headers},body:JSON.stringify(body)});
+const v=crypto.randomUUID().replaceAll("-",""),s=crypto.randomUUID().replaceAll("-","");
+const token=(await (await post({action:"token",visitor:v,session:s},{"x-real-ip":"8.8.8.8"})).json()).token;
+const event={action:"ingest",token,batch:{visitor:v,session:s,batch:crypto.randomUUID().replaceAll("-",""),country:"FR",events:[{id:crypto.randomUUID().replaceAll("-",""),type:"presence",at:Date.now()}]}};
+assert.equal((await post(event,{"x-real-ip":"8.8.8.8"})).status,200);
+assert.equal((await post({action:"report",period:"today"})).status,401);
+const login=await post({action:"login",pin:"1976"});assert.equal(login.status,200);const cookie=login.headers.get("set-cookie").split(";")[0];
+const rr=await post({action:"report",period:"today"},{cookie});assert.equal(rr.status,200);const report=await rr.json();assert.equal(report.current.breakdown.country.US,1);assert.equal(report.current.breakdown.country.FR,undefined);assert.equal(report.live.countries.US,1);
+console.log("PASS real HTTP PostgreSQL telemetry, country override rejection, PIN-protected country reporting");

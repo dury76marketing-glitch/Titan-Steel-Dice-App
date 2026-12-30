@@ -7,12 +7,13 @@ COPY package.json ./
 COPY src src
 COPY public public
 COPY standalone standalone
-RUN cd standalone && npm test && npm run build
+RUN cd standalone && npm test && npm run build && npm prune --omit=dev --no-audit --no-fund --legacy-peer-deps
 FROM node:24-bookworm-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production VIEWS_DATA_DIR=/data
 COPY --from=build /app/standalone/dist standalone/dist
-COPY --from=build /app/standalone/server.js /app/standalone/sqlite-store.js standalone/
+COPY --from=build /app/standalone/server.js /app/standalone/sqlite-store.js /app/standalone/postgres-store.js /app/standalone/postgres-report.js /app/standalone/country.js standalone/
+COPY --from=build /app/standalone/node_modules standalone/node_modules
 COPY --from=build /app/src/analytics/model.js /app/src/analytics/server.js src/analytics/
 COPY --from=build /app/src/game/battleIdentity.js src/game/
 COPY --from=build /app/standalone/package.json standalone/package.json

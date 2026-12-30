@@ -1,0 +1,19 @@
+PASS B01 atomic IndexedDB concurrent writes: one commit, one conflict
+PASS B02 pending roll survives another tab and settles exactly once
+PASS B03 stale cross-tab overwrite rejected
+PASS B04 simultaneous legacy migration returns same authoritative save
+PASS B05 malformed legacy data warned, never deleted
+PASS B-layout 390x844 no horizontal page overflow
+PASS B06 production cube uses 2000 ms animation
+PASS B07 roll remains animated during first second
+PASS B08 production roll settles near two seconds
+PASS B09 production roll persisted exactly two revisions
+PASS B10 reload restores resolved battle
+PASS B-layout 360x800 no horizontal page overflow
+PASS B-layout 844x390 no horizontal page overflow
+PASS B-layout 1440x900 no horizontal page overflow
+PASS B11 no page errors or external requests
+PASS B12 isolated gameplay ignores external revision notification
+PASS B13 isolated roll finishes without shared storage
+PASS B14 live second tab becomes conflict/read-only
+PASS B15 isolated second tab survives an actual external commit
