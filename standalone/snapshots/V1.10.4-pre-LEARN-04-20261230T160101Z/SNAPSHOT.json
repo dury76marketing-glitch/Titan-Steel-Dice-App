@@ -1,0 +1,49 @@
+{
+  "snapshot": "standalone/snapshots/V1.10.4-pre-LEARN-04-20261230T160101Z",
+  "timestamp": "2026-12-30T16:01:01.700Z",
+  "app_version_before": "v1.10.4 + LEARN-03.1",
+  "release_imported": "v1.10.5 LEARN-04",
+  "baseline": "titan-steel-roll(20261230-154420).zip",
+  "baseline_sha256": "64b3b9eaa8001fee1fe8503d33700712af9e46868114fb76fd73d29dda7f5ace",
+  "updated": [
+    {
+      "path": "src/components/titan/LearnMode.jsx",
+      "sha256_before": "93d9333e6aa95de58fc123b84326ee7af7524508040f703d0e3897c98cc1efa9"
+    },
+    {
+      "path": "src/components/titan/LearnReferences.jsx",
+      "sha256_before": "c2e3c49e575518c36f3d0093d25fedd69dd7db999cfdf8245d2763595450ba9e"
+    },
+    {
+      "path": "src/components/titan/TitanApp.jsx",
+      "sha256_before": "af65b2af7d011f2b51a62459fc589518bd3245d07a45f03266691a2ae2e4a851"
+    },
+    {
+      "path": "src/components/titan/titan.css",
+      "sha256_before": "119acff1ecba62c1f2831dde225eebd4fafc9c3a230c9702b3e24a898a988c9a"
+    },
+    {
+      "path": "standalone/CHANGELOG.md",
+      "sha256_before": "ce5562d0b080320ecad9b023831658f34a69e401989109e3a92f6a50f8b932d1"
+    },
+    {
+      "path": "standalone/tests/learn_browser.py",
+      "sha256_before": "d2aad761b333867d0dfe07372c73bbca610d1e86cf22dbe80db78958c37936ed"
+    },
+    {
+      "path": "standalone/tests/learn_visual_browser.py",
+      "sha256_before": "85afeea120f61a387793deb6c02978e9134cd99c18ad9c1f58030d52541fe542"
+    },
+    {
+      "path": "standalone/tests/verify-learn-visual-render.mjs",
+      "sha256_before": "c3c20e80190e645e083550206bca11bbc1495607fb9ec70a4ef94b517b73e420"
+    }
+  ],
+  "created": [
+    "src/game/learn04.js",
+    "src/i18n/learn04-copy.js",
+    "standalone/LEARN-04_REPORT.md",
+    "standalone/tests/learn04.test.js",
+    "standalone/tests/verify-learn04-render.mjs"
+  ]
+}

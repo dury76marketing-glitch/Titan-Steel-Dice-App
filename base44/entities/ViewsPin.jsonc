@@ -1,0 +1,26 @@
+{
+  "name": "ViewsPin",
+  "type": "object",
+  "properties": {
+    "revision": {
+      "type": "string"
+    },
+    "digest": {
+      "type": "string"
+    },
+    "at": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "revision",
+    "digest",
+    "at"
+  ],
+  "rls": {
+    "create": false,
+    "read": false,
+    "update": false,
+    "delete": false
+  }
+}

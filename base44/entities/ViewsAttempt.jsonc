@@ -1,0 +1,21 @@
+{
+  "name": "ViewsAttempt",
+  "type": "object",
+  "properties": {
+    "at": {
+      "type": "number"
+    },
+    "source": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "at"
+  ],
+  "rls": {
+    "create": false,
+    "read": false,
+    "update": false,
+    "delete": false
+  }
+}

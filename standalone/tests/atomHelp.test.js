@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync} from 'node:fs';
+import {HELP_TREE,helpLabels,helpAnswer,helpPage,helpFigures} from '../../src/atom/helpTree.js';
+import {FAQ} from '../../src/atom/faq.js';
+import {CONSTRUCTION_IDS} from '../../src/i18n/content/construction.js';
+import {LAUNCH_LOCALES} from '../../src/i18n/languages.js';
+const sections=HELP_TREE.flat();const ids=sections.flatMap(s=>s[1]);const pages=sections.flatMap(s=>s[2]);
+test('ten chapters cover every page exactly once',()=>{assert.equal(HELP_TREE.length,10);assert.deepEqual(pages.slice().sort((a,b)=>a-b),Array.from({length:43},(_,i)=>i+1));});
+test('all 40 reviewed questions have exactly one home',()=>assert.deepEqual(ids.slice().sort(),[...FAQ.map(f=>f.id),...CONSTRUCTION_IDS].sort()));
+test('all launch locales resolve every answer and page',()=>{for(const lang of LAUNCH_LOCALES){assert.equal(helpLabels(lang).length,10);for(const id of ids){const a=helpAnswer(lang,id);assert.ok(a.question&&a.answer&&a.pages.length); }for(const n of pages)assert.ok(helpPage(lang,n).text);}});
+test('all selected figures exist',()=>{for(const f of Object.values(helpFigures))assert.ok(existsSync(new URL('../../public/titan/illustrations/'+f+'.webp',import.meta.url)));});
+test('no question submission or network in the help UI',()=>{const s=readFileSync(new URL('../../src/components/titan/AskAtom.jsx',import.meta.url),'utf8');assert.doesNotMatch(s,/<textarea|<form|fetch\(|lookup\(/);assert.match(s,/ATOM HELPS/);});

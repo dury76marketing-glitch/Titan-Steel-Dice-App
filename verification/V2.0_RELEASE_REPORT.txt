@@ -1,0 +1,19 @@
+TITAN STEEL V2.0 / FINAL PRODUCTION RELEASE CANDIDATE
+2026-12-30
+Baseline: titan-steel-roll(20261230-183248).zip
+SHA256: de607a016baf80877a27c982457fc8b0fac3f019448bc9ffeb92dba0d09cb2a5
+Source paths: 555 original; 535 preserved byte-for-byte, 20 updated, 8 new; none removed.
+All 161 public asset paths, all source rulebook / Atom / i18n files unchanged.
+Changed: standalone/vite.config.js, standalone/Dockerfile, standalone/server.js, standalone/main.jsx, standalone/README.md, standalone/package-lock.json, standalone/CHANGELOG.md, standalone/package.json, standalone/tests/verify-setup-render.mjs, standalone/tests/analytics01.test.js, standalone/tests/verify-learn-visual-render.mjs, standalone/tests/analytics_browser.py, standalone/tests/browser_regressions.py, standalone/tests/verify-learn04-render.mjs, src/analytics/server.js, src/analytics/model.js, src/analytics/Views.jsx, src/analytics/client.js, src/game/session.js, src/game/reducer.js
+New: .dockerignore, Dockerfile, railway.json, src/game/battleIdentity.js, standalone/sqlite-store.js, standalone/entrypoint.sh, standalone/tests/production20.test.js, standalone/tests/verify-runtime-restart.mjs
+
+Verification:
+414/414 automated Node tests, including identity migration and SQLite restart; independent actual server process restart (telemetry, expense, signed session).
+Actual Chromium: 67 reported PASS groups: {'analytics-browser.log': 13, 'general-browser.log': 19, 'setup-browser.log': 30, 'learn-browser.log': 1, 'visual-browser.log': 4}.
+Learn browser group includes all 12 lessons/36 questions, unlock, reload, game isolation.
+Rendered-interface checks: see attached test logs. Source test harnesses use same standalone React instance and disable unrelated Base44 PostCSS plugins.
+Root Base44 local build: succeeds without bound Base44 app ID; standalone production build succeeds. Existing large bundle warning, Base44 app-ID / sourcemap notices.
+Docker runtime-equivalent build and isolated-dependency test succeeded; actual Docker image build NOT RUN (no daemon). Railway live deployment / volume NOT RUN. No commercial site deployed. No Base44 credits used.
+No iOS/Android physical device tests or native-language human translation review performed.
+Potential scale gate: 100,000 batch row report ceiling, fails visibly rather than truncating; review aggregation before reaching capacity. Analytics best-effort, no unique people / retention claim. No historical Base44 data supplied; new backend starts empty.
+Release decision: local functional validation passed; owner must confirm actual Docker build, Railway volume/restart and HTTPS smoke tests and privacy review before unconditional commercial release.

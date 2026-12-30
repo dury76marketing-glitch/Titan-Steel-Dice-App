@@ -1,0 +1,16 @@
+PASS all 63 reference steps rendered: en
+PASS all 63 reference steps rendered: nl
+PASS all 63 reference steps rendered: de
+PASS all 63 reference steps rendered: fr
+PASS all 63 reference steps rendered: es
+PASS all 63 reference steps rendered: it
+PASS all 63 reference steps rendered: pt
+PASS all 63 reference steps rendered: pl
+PASS all 63 reference steps rendered: sv
+PASS all 63 reference steps rendered: da
+PASS all 63 reference steps rendered: nb
+PASS all 63 reference steps rendered: tr
+PASS all 63 reference steps rendered: el
+PASS all 63 reference steps rendered: ar
+PASS actual LearnMode initial screen opens the reading-first menu
+883/883 visual rendered checks pass

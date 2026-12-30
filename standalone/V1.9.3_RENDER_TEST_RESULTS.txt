@@ -1,0 +1,27 @@
+PASS startup shows the setup step open
+PASS startup offers the tracker choice
+PASS physical hides faction logos
+PASS physical still offers editions
+PASS digital shows four logo cards per player (8 cards)
+PASS TITAN logo card rendered
+PASS SCORPION logo card rendered
+PASS COLOSSUS logo card rendered
+PASS INFERNUS logo card rendered
+PASS faction choice precedes edition (2704 < 3592)
+PASS edition chips rendered
+PASS selected faction is marked (2 selected)
+PASS SETUP begins the battle
+PASS SETUP keeps the chosen factions
+PASS SETUP keeps the chosen editions
+PASS five robot cards under the dice (5 cards)
+PASS captain starts at 5 HP (standard)
+PASS robots start at 4 HP (standard) (4 robots)
+PASS official artwork used
+PASS advanced robots start at 5 HP (11 cards at 5/5)
+PASS four player setup displays 16 logo choices
+PASS replacement uses full shared setup, not dialog
+PASS replacement preserves chosen factions in draft
+PASS all player armies are selectable below dice
+PASS digital draft uses official faction registry
+
+25/25 rendered checks pass

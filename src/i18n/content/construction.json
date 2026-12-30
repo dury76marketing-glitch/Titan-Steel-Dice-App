@@ -1,0 +1,1154 @@
+{
+  "en": {
+    "label": "Print, build & play",
+    "items": {
+      "print": {
+        "question": "How should I print the battlefield?",
+        "aliases": [
+          "print battlefield",
+          "print map",
+          "print shop",
+          "printer scale"
+        ],
+        "answer": "Print the complete map at its supplied dimensions, without fit-to-page scaling or stretching. A print shop is recommended: 150–200 g/m² matte or semi-gloss poster paper; foam board or frontlit PVC banner material can make a sturdier map. Check that the grid, labels and robot displays fit."
+      },
+      "tiles": {
+        "question": "How do I build the map at home?",
+        "aliases": [
+          "tile map",
+          "print at home",
+          "assemble battlefield",
+          "A4 map",
+          "US Letter map"
+        ],
+        "answer": "Split the map using a poster-printing tool, with identical scale for every tile. Print borderless if possible or trim the margins. Optional: laminate the tiles. Lay them face up in order, align every grid line, secure the seams and tape the reverse in both directions. Lay flat and check the whole map. The number of tiles varies."
+      },
+      "grid": {
+        "question": "How many squares does the battlefield have?",
+        "aliases": [
+          "map grid",
+          "map size",
+          "16 x 16",
+          "pattern x grid"
+        ],
+        "answer": "Pattern X has 16 rows and 16 columns: 256 squares, including 16 Energy Fields (4 per type) and 240 neutral squares. The grid determines movement and distance, not the size of the energy icons. Pattern X has no hazards or solid obstacles."
+      },
+      "fold": {
+        "question": "How do I cut and fold a robot display?",
+        "aliases": [
+          "fold robot",
+          "fold display",
+          "build robot",
+          "robot stand",
+          "unit display"
+        ],
+        "answer": "Print at 100%. Cut around the solid outline of the complete four-panel strip, keeping all panels together. Fold the centre between the two robot images, printed faces outward. Fold the GLUE flap and team-logo flap inward. Glue the GLUE flap to the back of the logo flap, keeping the printed logo facing out. Stand the closed triangular display upright."
+      },
+      "markers": {
+        "question": "How do I make physical Damage Markers?",
+        "aliases": [
+          "fold damage markers",
+          "make damage markers",
+          "damage marker size"
+        ],
+        "answer": "Cut a 7 × 14 mm strip with two 7 × 7 mm faces. Fold in the middle, artwork outward, and rest it over the display ridge. Do not glue the markers. Six markers occupy 42 mm of the 50 mm ridge, leaving 8 mm clearance."
+      },
+      "track": {
+        "question": "How do I use physical Damage Markers?",
+        "aliases": [
+          "use damage markers",
+          "place damage markers",
+          "remove damage markers"
+        ],
+        "answer": "Start with no markers. Each red marker represents 1 lost HP, not 1 remaining HP. Add one per HP actually lost after Shield; remove one per HP restored. Remove the robot and its markers at zero HP, after a Black Hole fall or a Ring-Out. Never heal above its current maximum HP."
+      },
+      "equipment": {
+        "question": "What do I need to build and play?",
+        "aliases": [
+          "materials",
+          "equipment",
+          "what do I need",
+          "game components"
+        ],
+        "answer": "Each player needs one Captain and four Combat Robots with folded displays, Damage Markers if using physical tracking, and a dashboard to track AP, used attacks, fields and links. Keep upgraded Captain models ready. Share a battlefield, round counter and the Dice App for dice and stored tokens."
+      },
+      "digital": {
+        "question": "Can I play without physical Damage Markers?",
+        "aliases": [
+          "digital markers",
+          "non physical damage markers",
+          "digital tracker",
+          "no damage markers"
+        ],
+        "answer": "Yes. Before starting a battle, choose Digital robot tracker instead of Physical markers. Select each player's faction and edition. The digital cards track HP and removal; record actual damage or healing on the corresponding robot. The physical battlefield and robot displays are still used."
+      }
+    }
+  },
+  "nl": {
+    "label": "Printen, bouwen en spelen",
+    "items": {
+      "print": {
+        "question": "Hoe moet ik het slagveld afdrukken?",
+        "aliases": [
+          "slagveld printen",
+          "kaart afdrukken",
+          "drukkerij",
+          "printschaal"
+        ],
+        "answer": "Print de volledige kaart op de aangeleverde afmetingen, zonder passend maken op pagina of uitrekken. Een drukkerij wordt aanbevolen: mat of halfglanzend posterpapier van 150–200 g/m²; voor een stevigere kaart kan ook foamboard of frontlit PVC-bannermateriaal worden gebruikt. Controleer het raster, de labels en of de robotdisplays passen."
+      },
+      "tiles": {
+        "question": "Hoe bouw ik de kaart thuis?",
+        "aliases": [
+          "kaart thuis printen",
+          "kaart tegels",
+          "slagveld monteren",
+          "A4 kaart",
+          "US Letter kaart"
+        ],
+        "answer": "Verdeel de kaart met een posterprintprogramma in tegels, allemaal op dezelfde schaal. Print indien mogelijk randloos of snijd de marges weg. Lamineer eventueel de tegels. Leg ze op volgorde met de bedrukte kant omhoog, laat alle rasterlijnen aansluiten, zet de naden vast en verstevig de achterzijde met tape in beide richtingen. Leg de kaart vlak en controleer het geheel. Het aantal tegels varieert."
+      },
+      "grid": {
+        "question": "Hoeveel vakjes heeft het slagveld?",
+        "aliases": [
+          "kaart raster",
+          "slagveld afmetingen",
+          "16 x 16",
+          "pattern x raster"
+        ],
+        "answer": "Pattern X heeft 16 rijen en 16 kolommen: 256 vakjes, waarvan 16 Energy Fields (4 per type) en 240 neutrale vakjes. Het raster bepaalt beweging en afstand, niet de grootte van de energiepictogrammen. Pattern X heeft geen gevaren of vaste obstakels."
+      },
+      "fold": {
+        "question": "Hoe knip en vouw ik een robotdisplay?",
+        "aliases": [
+          "robot vouwen",
+          "display vouwen",
+          "robot bouwen",
+          "robotdisplay",
+          "unit display"
+        ],
+        "answer": "Print op 100%. Knip de volledige strook met vier panelen langs de doorgetrokken buitenlijn uit; houd alle panelen bij elkaar. Vouw in het midden tussen de robotafbeeldingen, met de bedrukte zijden naar buiten. Vouw de lijmflap (GLUE) en logoflap naar binnen. Lijm de GLUE-flap tegen de achterkant van de logoflap, met het gedrukte logo naar buiten. Zet het gesloten driehoekige display rechtop."
+      },
+      "markers": {
+        "question": "Hoe maak ik fysieke Damage Markers?",
+        "aliases": [
+          "schademarkers vouwen",
+          "schademarkers maken",
+          "damage markers afmetingen"
+        ],
+        "answer": "Knip een strook van 7 × 14 mm met twee vlakken van 7 × 7 mm. Vouw in het midden met de afbeelding naar buiten en hang de marker over de nok van het display. Lijm markers niet vast. Zes markers nemen 42 mm van de 50 mm lange nok in; er blijft 8 mm over."
+      },
+      "track": {
+        "question": "Hoe gebruik ik fysieke Damage Markers?",
+        "aliases": [
+          "schademarkers gebruiken",
+          "schademarkers plaatsen",
+          "schademarkers verwijderen"
+        ],
+        "answer": "Begin zonder markers. Elke rode marker betekent 1 verloren HP, niet 1 resterende HP. Voeg er één toe per werkelijk verloren HP na Shield; verwijder er één per herstelde HP. Verwijder de robot met alle markers bij nul HP, een val in een Black Hole of een Ring-Out. Genees nooit boven de huidige maximale HP."
+      },
+      "equipment": {
+        "question": "Wat heb ik nodig om te bouwen en spelen?",
+        "aliases": [
+          "benodigdheden",
+          "materialen",
+          "spelonderdelen"
+        ],
+        "answer": "Elke speler heeft één Captain en vier Combat Robots met gevouwen displays nodig, Damage Markers bij fysieke registratie en een dashboard voor AP, gebruikte aanvallen, velden en links. Houd de geëvolueerde Captain-modellen klaar. Deel een slagveld, rondeteller en de Dice App voor dobbelstenen en opgeslagen tokens."
+      },
+      "digital": {
+        "question": "Kan ik zonder fysieke Damage Markers spelen?",
+        "aliases": [
+          "digitale schademarkers",
+          "digitale tracker",
+          "zonder schademarkers"
+        ],
+        "answer": "Ja. Kies vóór het starten van een gevecht de digitale robottracker in plaats van fysieke markers. Kies voor elke speler de factie en editie. De digitale kaarten houden HP en verwijdering bij; registreer werkelijke schade of genezing op de betreffende robot. Het fysieke slagveld en de robotdisplays blijven in gebruik."
+      }
+    }
+  },
+  "de": {
+    "label": "Drucken, bauen und spielen",
+    "items": {
+      "print": {
+        "question": "Wie drucke ich das Schlachtfeld?",
+        "aliases": [
+          "Schlachtfeld drucken",
+          "Karte drucken",
+          "Druckerei",
+          "Druckmaßstab"
+        ],
+        "answer": "Drucke die vollständige Karte in den gelieferten Abmessungen, ohne Seitenanpassung oder Verzerrung. Empfohlen wird eine Druckerei: mattes oder seidenmattes Posterpapier mit 150–200 g/m²; für eine stabilere Karte eignen sich auch Hartschaumplatten oder Frontlit-PVC-Bannermaterial. Prüfe Raster, Beschriftungen und ob die Robotermodelle passen."
+      },
+      "tiles": {
+        "question": "Wie baue ich die Karte zu Hause?",
+        "aliases": [
+          "Karte zu Hause drucken",
+          "Karte kacheln",
+          "Schlachtfeld zusammenbauen",
+          "A4 Karte",
+          "US Letter Karte"
+        ],
+        "answer": "Teile die Karte mit einem Posterdruckprogramm in Kacheln mit identischem Maßstab. Drucke möglichst randlos oder schneide die Ränder ab. Laminiere die Kacheln optional. Lege sie in Reihenfolge mit der Druckseite nach oben aus, richte alle Rasterlinien aus, sichere die Nähte und verstärke die Rückseite mit Klebeband in beide Richtungen. Lege die Karte flach und prüfe sie vollständig. Die Kachelanzahl variiert."
+      },
+      "grid": {
+        "question": "Wie viele Felder hat das Schlachtfeld?",
+        "aliases": [
+          "Kartenraster",
+          "Spielfeldgröße",
+          "16 x 16",
+          "Pattern X Raster"
+        ],
+        "answer": "Pattern X hat 16 Zeilen und 16 Spalten: 256 Felder, davon 16 Energy Fields (4 je Typ) und 240 neutrale Felder. Das Raster bestimmt Bewegung und Entfernung, nicht die Größe der Energiesymbole. Pattern X enthält keine Gefahren oder festen Hindernisse."
+      },
+      "fold": {
+        "question": "Wie schneide und falte ich einen Roboteraufsteller?",
+        "aliases": [
+          "Roboter falten",
+          "Aufsteller falten",
+          "Roboter bauen",
+          "Einheitenaufsteller"
+        ],
+        "answer": "Drucke mit 100%. Schneide den vollständigen vierteiligen Streifen entlang der durchgezogenen Außenlinie aus; alle Teile bleiben zusammen. Falte die Mitte zwischen den Roboterbildern, die bedruckten Seiten nach außen. Falte die GLUE-Klebelasche und die Teamlogo-Lasche nach innen. Klebe die GLUE-Lasche auf die Rückseite der Logo-Lasche, das Logo bleibt außen. Stelle den geschlossenen dreieckigen Aufsteller auf."
+      },
+      "markers": {
+        "question": "Wie stelle ich physische Damage Markers her?",
+        "aliases": [
+          "Schadensmarker falten",
+          "Schadensmarker bauen",
+          "Markergröße"
+        ],
+        "answer": "Schneide einen 7 × 14 mm großen Streifen mit zwei 7 × 7 mm-Flächen aus. Falte ihn in der Mitte, Motiv nach außen, und lege ihn über den First des Aufstellers. Marker nicht festkleben. Sechs Marker belegen 42 mm des 50 mm langen Firstes; 8 mm bleiben frei."
+      },
+      "track": {
+        "question": "Wie verwende ich physische Damage Markers?",
+        "aliases": [
+          "Schadensmarker einsetzen",
+          "Schadensmarker platzieren",
+          "Schadensmarker entfernen"
+        ],
+        "answer": "Beginne ohne Marker. Jeder rote Marker steht für 1 verlorenen HP, nicht für 1 verbleibenden HP. Füge pro tatsächlich verlorenem HP nach Shield einen Marker hinzu; entferne pro geheiltem HP einen. Entferne den Roboter samt Markern bei null HP, einem Sturz in ein Black Hole oder einem Ring-Out. Heile nie über die aktuellen maximalen HP hinaus."
+      },
+      "equipment": {
+        "question": "Was brauche ich zum Bauen und Spielen?",
+        "aliases": [
+          "Materialien",
+          "Ausrüstung",
+          "Spielmaterial"
+        ],
+        "answer": "Jeder Spieler braucht einen Captain und vier Combat Robots mit gefalteten Aufstellern, Damage Markers bei physischer Erfassung und ein Dashboard für AP, benutzte Angriffe, Felder und Links. Halte aufgewertete Captain-Modelle bereit. Gemeinsam nutzt ihr ein Schlachtfeld, einen Rundenzähler und die Dice App für Würfel und gespeicherte Token."
+      },
+      "digital": {
+        "question": "Kann ich ohne physische Damage Markers spielen?",
+        "aliases": [
+          "digitale Schadensmarker",
+          "digitaler Robotertracker",
+          "ohne Schadensmarker"
+        ],
+        "answer": "Ja. Wähle vor Gefechtsbeginn den digitalen Robotertracker statt physischer Marker. Wähle Fraktion und Edition jedes Spielers. Die digitalen Karten erfassen HP und ausgeschiedene Roboter; trage tatsächlichen Schaden oder Heilung beim passenden Roboter ein. Das physische Schlachtfeld und die Roboteraufsteller werden weiterhin benutzt."
+      }
+    }
+  },
+  "fr": {
+    "label": "Imprimer, construire et jouer",
+    "items": {
+      "print": {
+        "question": "Comment imprimer le champ de bataille ?",
+        "aliases": [
+          "imprimer la carte",
+          "imprimer le terrain",
+          "imprimeur",
+          "échelle impression"
+        ],
+        "answer": "Imprimez la carte complète aux dimensions fournies, sans ajustement automatique à la page ni étirement. Un imprimeur est recommandé : papier poster mat ou semi-brillant de 150–200 g/m² ; du carton mousse ou une bâche PVC frontlit peut rendre la carte plus solide. Vérifiez la grille, les inscriptions et la taille des présentoirs."
+      },
+      "tiles": {
+        "question": "Comment construire la carte à la maison ?",
+        "aliases": [
+          "impression maison",
+          "carte en tuiles",
+          "assembler le terrain",
+          "carte A4",
+          "carte US Letter"
+        ],
+        "answer": "Divisez la carte en tuiles avec un logiciel d'impression d'affiches, à la même échelle pour toutes. Imprimez sans bordure si possible ou découpez les marges. Plastifiez les tuiles si souhaité. Disposez-les dans l'ordre, face imprimée vers le haut, alignez chaque ligne de grille, fixez les jonctions et consolidez le verso avec du ruban adhésif dans les deux sens. Mettez la carte à plat et vérifiez-la. Le nombre de tuiles varie."
+      },
+      "grid": {
+        "question": "Combien de cases comporte le champ de bataille ?",
+        "aliases": [
+          "grille de la carte",
+          "taille du terrain",
+          "16 x 16",
+          "grille Pattern X"
+        ],
+        "answer": "Pattern X comporte 16 lignes et 16 colonnes : 256 cases, dont 16 Energy Fields (4 par type) et 240 cases neutres. La grille détermine les déplacements et distances, pas la taille des icônes. Pattern X ne comporte ni dangers ni obstacles solides."
+      },
+      "fold": {
+        "question": "Comment découper et plier un présentoir de robot ?",
+        "aliases": [
+          "plier robot",
+          "plier présentoir",
+          "construire robot",
+          "support robot"
+        ],
+        "answer": "Imprimez à 100%. Découpez le contour plein de la bande complète à quatre panneaux sans les séparer. Pliez au centre entre les images des robots, faces imprimées vers l'extérieur. Repliez vers l'intérieur la languette GLUE et celle du logo. Collez GLUE au dos de la languette du logo, logo imprimé vers l'extérieur. Redressez le présentoir triangulaire fermé."
+      },
+      "markers": {
+        "question": "Comment fabriquer les Damage Markers physiques ?",
+        "aliases": [
+          "plier marqueurs de dégâts",
+          "fabriquer marqueurs",
+          "taille marqueurs"
+        ],
+        "answer": "Découpez une bande de 7 × 14 mm comportant deux faces de 7 × 7 mm. Pliez au milieu, illustration vers l'extérieur, et posez-la sur l'arête du présentoir. Ne collez pas les marqueurs. Six marqueurs occupent 42 mm sur l'arête de 50 mm, laissant 8 mm libres."
+      },
+      "track": {
+        "question": "Comment utiliser les Damage Markers physiques ?",
+        "aliases": [
+          "utiliser marqueurs de dégâts",
+          "placer marqueurs",
+          "retirer marqueurs"
+        ],
+        "answer": "Commencez sans marqueur. Chaque marqueur rouge représente 1 HP perdu, et non 1 HP restant. Ajoutez-en un par HP réellement perdu après Shield ; retirez-en un par HP récupéré. Retirez le robot et ses marqueurs à zéro HP, après une chute dans un Black Hole ou un Ring-Out. Ne soignez jamais au-delà des HP maximum actuels."
+      },
+      "equipment": {
+        "question": "Que faut-il pour construire et jouer ?",
+        "aliases": [
+          "matériel nécessaire",
+          "équipement",
+          "composants du jeu"
+        ],
+        "answer": "Chaque joueur a besoin d'un Captain et de quatre Combat Robots avec présentoirs pliés, de Damage Markers si le suivi est physique et d'un tableau de bord pour les AP, attaques utilisées, champs et liens. Gardez les modèles de Captain améliorés prêts. Partagez un champ de bataille, un compteur de manches et la Dice App pour les dés et les jetons stockés."
+      },
+      "digital": {
+        "question": "Puis-je jouer sans Damage Markers physiques ?",
+        "aliases": [
+          "marqueurs numériques",
+          "suivi numérique",
+          "sans marqueurs de dégâts"
+        ],
+        "answer": "Oui. Avant de commencer une bataille, choisissez le suivi numérique des robots plutôt que les marqueurs physiques. Sélectionnez la faction et l'édition de chaque joueur. Les cartes numériques suivent les HP et les retraits ; saisissez les dégâts réels ou soins sur le robot concerné. Le terrain physique et les présentoirs restent utilisés."
+      }
+    }
+  },
+  "es": {
+    "label": "Imprimir, montar y jugar",
+    "items": {
+      "print": {
+        "question": "¿Cómo imprimo el campo de batalla?",
+        "aliases": [
+          "imprimir mapa",
+          "imprimir tablero",
+          "imprenta",
+          "escala de impresión"
+        ],
+        "answer": "Imprime el mapa completo con las dimensiones suministradas, sin ajustar a la página ni estirarlo. Se recomienda una imprenta: papel de póster mate o semibrillante de 150–200 g/m²; el cartón pluma o una lona de PVC frontlit pueden hacer el mapa más resistente. Comprueba la cuadrícula, las etiquetas y que encajen los soportes de los robots."
+      },
+      "tiles": {
+        "question": "¿Cómo monto el mapa en casa?",
+        "aliases": [
+          "imprimir en casa",
+          "mapa por partes",
+          "montar tablero",
+          "mapa A4",
+          "mapa US Letter"
+        ],
+        "answer": "Divide el mapa en piezas con una herramienta de impresión de pósteres, todas a la misma escala. Imprime sin bordes si es posible o recorta los márgenes. Puedes plastificar las piezas. Colócalas en orden boca arriba, alinea las líneas de la cuadrícula, fija las uniones y refuerza el reverso con cinta en ambas direcciones. Extiende el mapa y compruébalo. El número de piezas varía."
+      },
+      "grid": {
+        "question": "¿Cuántas casillas tiene el campo de batalla?",
+        "aliases": [
+          "cuadrícula mapa",
+          "tamaño tablero",
+          "16 x 16",
+          "cuadrícula Pattern X"
+        ],
+        "answer": "Pattern X tiene 16 filas y 16 columnas: 256 casillas, incluidas 16 Energy Fields (4 de cada tipo) y 240 casillas neutras. La cuadrícula determina el movimiento y la distancia, no el tamaño de los iconos de energía. Pattern X no tiene peligros ni obstáculos sólidos."
+      },
+      "fold": {
+        "question": "¿Cómo recorto y pliego el soporte de un robot?",
+        "aliases": [
+          "plegar robot",
+          "doblar soporte",
+          "montar robot",
+          "soporte de unidad"
+        ],
+        "answer": "Imprime al 100%. Recorta por el contorno continuo la tira completa de cuatro paneles sin separarlos. Pliega el centro entre las imágenes de los robots, con las caras impresas hacia fuera. Dobla hacia dentro la solapa GLUE y la del logotipo. Pega GLUE al dorso de la solapa del logotipo, dejando el logotipo impreso hacia fuera. Coloca de pie el soporte triangular cerrado."
+      },
+      "markers": {
+        "question": "¿Cómo fabrico Damage Markers físicos?",
+        "aliases": [
+          "doblar marcadores de daño",
+          "hacer marcadores",
+          "tamaño marcadores"
+        ],
+        "answer": "Recorta una tira de 7 × 14 mm con dos caras de 7 × 7 mm. Dóblala por la mitad, con el dibujo hacia fuera, y apóyala sobre la arista del soporte. No pegues los marcadores. Seis marcadores ocupan 42 mm de la arista de 50 mm, dejando 8 mm libres."
+      },
+      "track": {
+        "question": "¿Cómo uso los Damage Markers físicos?",
+        "aliases": [
+          "usar marcadores de daño",
+          "colocar marcadores",
+          "quitar marcadores"
+        ],
+        "answer": "Empieza sin marcadores. Cada marcador rojo representa 1 HP perdido, no 1 HP restante. Añade uno por cada HP realmente perdido tras Shield; retira uno por cada HP recuperado. Retira el robot y sus marcadores al llegar a cero HP, tras caer en un Black Hole o un Ring-Out. Nunca cures por encima de los HP máximos actuales."
+      },
+      "equipment": {
+        "question": "¿Qué necesito para montar y jugar?",
+        "aliases": [
+          "materiales",
+          "equipo",
+          "componentes del juego"
+        ],
+        "answer": "Cada jugador necesita un Captain y cuatro Combat Robots con soportes plegados, Damage Markers si usa seguimiento físico y un panel para AP, ataques usados, campos y enlaces. Ten preparados los modelos mejorados de Captain. Compartid un campo de batalla, contador de rondas y Dice App para dados y fichas almacenadas."
+      },
+      "digital": {
+        "question": "¿Puedo jugar sin Damage Markers físicos?",
+        "aliases": [
+          "marcadores digitales",
+          "seguimiento digital",
+          "sin marcadores de daño"
+        ],
+        "answer": "Sí. Antes de iniciar la batalla, elige el seguimiento digital de robots en lugar de los marcadores físicos. Selecciona la facción y edición de cada jugador. Las cartas digitales registran HP y retiradas; anota el daño real o la curación en el robot correspondiente. Se siguen usando el tablero físico y los soportes de robots."
+      }
+    }
+  },
+  "it": {
+    "label": "Stampa, costruisci e gioca",
+    "items": {
+      "print": {
+        "question": "Come stampo il campo di battaglia?",
+        "aliases": [
+          "stampare mappa",
+          "stampare campo",
+          "tipografia",
+          "scala stampa"
+        ],
+        "answer": "Stampa la mappa completa nelle dimensioni fornite, senza adattamento alla pagina né deformazioni. Si consiglia una tipografia: carta per poster opaca o semilucida da 150–200 g/m²; per una mappa più robusta si può usare un pannello in foam board o un telo PVC frontlit. Controlla griglia, etichette e l'ingombro dei supporti dei robot."
+      },
+      "tiles": {
+        "question": "Come costruisco la mappa a casa?",
+        "aliases": [
+          "stampa a casa",
+          "mappa in riquadri",
+          "assemblare mappa",
+          "mappa A4",
+          "mappa US Letter"
+        ],
+        "answer": "Dividi la mappa in riquadri con un programma per stampare poster, tutti alla stessa scala. Stampa senza bordi se possibile o rifila i margini. Puoi plastificare i riquadri. Disponili in ordine, faccia stampata in alto, allinea tutte le linee della griglia, fissa le giunzioni e rinforza il retro con nastro in entrambe le direzioni. Distendi e controlla la mappa. Il numero di riquadri varia."
+      },
+      "grid": {
+        "question": "Quante caselle ha il campo di battaglia?",
+        "aliases": [
+          "griglia mappa",
+          "dimensioni campo",
+          "16 x 16",
+          "griglia Pattern X"
+        ],
+        "answer": "Pattern X ha 16 righe e 16 colonne: 256 caselle, di cui 16 Energy Fields (4 per tipo) e 240 neutre. La griglia determina movimento e distanza, non le dimensioni delle icone di energia. Pattern X non ha pericoli né ostacoli solidi."
+      },
+      "fold": {
+        "question": "Come ritaglio e piego il supporto di un robot?",
+        "aliases": [
+          "piegare robot",
+          "piegare supporto",
+          "costruire robot",
+          "display robot"
+        ],
+        "answer": "Stampa al 100%. Ritaglia lungo il contorno continuo la striscia completa di quattro pannelli senza separarli. Piega al centro tra le immagini dei robot, con le facce stampate verso l'esterno. Piega verso l'interno la linguetta GLUE e quella del logo. Incolla GLUE sul retro della linguetta del logo, lasciando il logo stampato verso l'esterno. Metti in piedi il supporto triangolare chiuso."
+      },
+      "markers": {
+        "question": "Come preparo i Damage Markers fisici?",
+        "aliases": [
+          "piegare segnalini danno",
+          "fare segnalini",
+          "dimensioni segnalini"
+        ],
+        "answer": "Ritaglia una striscia di 7 × 14 mm con due facce di 7 × 7 mm. Piegala al centro, grafica verso l'esterno, e appoggiala sul colmo del supporto. Non incollare i segnalini. Sei segnalini occupano 42 mm del colmo di 50 mm, lasciando 8 mm liberi."
+      },
+      "track": {
+        "question": "Come uso i Damage Markers fisici?",
+        "aliases": [
+          "usare segnalini danno",
+          "posizionare segnalini",
+          "togliere segnalini"
+        ],
+        "answer": "Inizia senza segnalini. Ogni segnalino rosso equivale a 1 HP perso, non a 1 HP rimasto. Aggiungine uno per ogni HP realmente perso dopo Shield; rimuovine uno per ogni HP recuperato. Rimuovi il robot e i segnalini a zero HP, dopo una caduta in un Black Hole o un Ring-Out. Non curare oltre gli HP massimi attuali."
+      },
+      "equipment": {
+        "question": "Cosa serve per costruire e giocare?",
+        "aliases": [
+          "materiali",
+          "attrezzatura",
+          "componenti del gioco"
+        ],
+        "answer": "Ogni giocatore ha bisogno di un Captain e quattro Combat Robots con supporti piegati, Damage Markers se usa il conteggio fisico e una dashboard per AP, attacchi usati, campi e link. Tieni pronti i modelli Captain potenziati. Condividete un campo di battaglia, un contatore dei round e la Dice App per dadi e token accumulati."
+      },
+      "digital": {
+        "question": "Posso giocare senza Damage Markers fisici?",
+        "aliases": [
+          "segnalini digitali",
+          "tracker digitale",
+          "senza segnalini danno"
+        ],
+        "answer": "Sì. Prima di iniziare la battaglia scegli il tracker digitale dei robot invece dei segnalini fisici. Seleziona fazione ed edizione di ogni giocatore. Le schede digitali registrano HP e rimozioni; annota i danni effettivi o le cure sul robot corrispondente. Si usano ancora il campo fisico e i supporti dei robot."
+      }
+    }
+  },
+  "pt": {
+    "label": "Imprimir, montar e jogar",
+    "items": {
+      "print": {
+        "question": "Como imprimo o campo de batalha?",
+        "aliases": [
+          "imprimir mapa",
+          "imprimir tabuleiro",
+          "gráfica",
+          "escala de impressão"
+        ],
+        "answer": "Imprima o mapa completo nas dimensões fornecidas, sem ajustar à página nem esticar. Recomenda-se uma gráfica: papel de cartaz mate ou semibrilhante de 150–200 g/m²; placas de espuma ou lona PVC frontlit podem tornar o mapa mais resistente. Verifique a grelha, as legendas e se os suportes dos robôs cabem."
+      },
+      "tiles": {
+        "question": "Como monto o mapa em casa?",
+        "aliases": [
+          "imprimir em casa",
+          "mapa em partes",
+          "montar tabuleiro",
+          "mapa A4",
+          "mapa US Letter"
+        ],
+        "answer": "Divida o mapa em partes com uma ferramenta de impressão de cartazes, todas à mesma escala. Imprima sem margens se possível ou recorte-as. Pode plastificar as partes. Disponha-as por ordem, com a face impressa para cima, alinhe todas as linhas da grelha, fixe as juntas e reforce o verso com fita adesiva nos dois sentidos. Estenda o mapa e verifique-o. O número de partes varia."
+      },
+      "grid": {
+        "question": "Quantas casas tem o campo de batalha?",
+        "aliases": [
+          "grelha do mapa",
+          "tamanho tabuleiro",
+          "16 x 16",
+          "grelha Pattern X"
+        ],
+        "answer": "Pattern X tem 16 linhas e 16 colunas: 256 casas, incluindo 16 Energy Fields (4 de cada tipo) e 240 casas neutras. A grelha determina o movimento e a distância, não o tamanho dos ícones. Pattern X não tem perigos nem obstáculos sólidos."
+      },
+      "fold": {
+        "question": "Como recorto e dobro o suporte de um robô?",
+        "aliases": [
+          "dobrar robô",
+          "dobrar suporte",
+          "montar robô",
+          "suporte de unidade"
+        ],
+        "answer": "Imprima a 100%. Recorte o contorno contínuo da tira de quatro painéis sem os separar. Dobre ao centro, entre as imagens dos robôs, com as faces impressas para fora. Dobre para dentro a aba GLUE e a do logótipo. Cole a GLUE no verso da aba do logótipo, mantendo o logótipo impresso para fora. Coloque o suporte triangular fechado de pé."
+      },
+      "markers": {
+        "question": "Como fabrico Damage Markers físicos?",
+        "aliases": [
+          "dobrar marcadores de dano",
+          "fazer marcadores",
+          "tamanho marcadores"
+        ],
+        "answer": "Recorte uma tira de 7 × 14 mm com duas faces de 7 × 7 mm. Dobre ao meio, imagem para fora, e coloque sobre a aresta do suporte. Não cole os marcadores. Seis marcadores ocupam 42 mm da aresta de 50 mm, deixando 8 mm livres."
+      },
+      "track": {
+        "question": "Como uso os Damage Markers físicos?",
+        "aliases": [
+          "usar marcadores de dano",
+          "colocar marcadores",
+          "retirar marcadores"
+        ],
+        "answer": "Comece sem marcadores. Cada marcador vermelho representa 1 HP perdido, não 1 HP restante. Adicione um por cada HP realmente perdido após Shield e retire um por cada HP recuperado. Retire o robô e os marcadores a zero HP, após uma queda num Black Hole ou um Ring-Out. Nunca cure acima dos HP máximos atuais."
+      },
+      "equipment": {
+        "question": "O que preciso para montar e jogar?",
+        "aliases": [
+          "materiais",
+          "equipamento",
+          "componentes do jogo"
+        ],
+        "answer": "Cada jogador precisa de um Captain e quatro Combat Robots com suportes dobrados, Damage Markers se usar registo físico e um painel para AP, ataques usados, campos e ligações. Tenha prontos os modelos Captain melhorados. Partilhem um campo de batalha, contador de rondas e Dice App para dados e fichas guardadas."
+      },
+      "digital": {
+        "question": "Posso jogar sem Damage Markers físicos?",
+        "aliases": [
+          "marcadores digitais",
+          "registo digital",
+          "sem marcadores de dano"
+        ],
+        "answer": "Sim. Antes de iniciar a batalha, escolha o registo digital de robôs em vez de marcadores físicos. Selecione a fação e edição de cada jogador. Os cartões digitais registam HP e remoções; registe o dano real ou cura no robô correspondente. Continuam a usar-se o campo físico e os suportes dos robôs."
+      }
+    }
+  },
+  "pl": {
+    "label": "Drukuj, buduj i graj",
+    "items": {
+      "print": {
+        "question": "Jak wydrukować pole bitwy?",
+        "aliases": [
+          "druk mapy",
+          "druk planszy",
+          "drukarnia",
+          "skala druku"
+        ],
+        "answer": "Wydrukuj całą mapę w dostarczonych wymiarach, bez dopasowania do strony ani rozciągania. Zalecana jest drukarnia: papier plakatowy matowy lub półmatowy 150–200 g/m²; sztywniejszą mapę można wykonać na płycie piankowej lub materiale banerowym PVC frontlit. Sprawdź siatkę, oznaczenia i dopasowanie stojaków robotów."
+      },
+      "tiles": {
+        "question": "Jak złożyć mapę w domu?",
+        "aliases": [
+          "druk w domu",
+          "mapa w częściach",
+          "składanie planszy",
+          "mapa A4",
+          "mapa US Letter"
+        ],
+        "answer": "Podziel mapę programem do druku plakatów na części w jednakowej skali. Drukuj bez marginesów, jeśli to możliwe, lub je odetnij. Opcjonalnie zalaminuj części. Ułóż je po kolei drukiem do góry, dopasuj linie siatki, połącz krawędzie i wzmocnij spód taśmą w obu kierunkach. Rozłóż mapę na płasko i sprawdź. Liczba części jest zmienna."
+      },
+      "grid": {
+        "question": "Ile pól ma pole bitwy?",
+        "aliases": [
+          "siatka mapy",
+          "rozmiar planszy",
+          "16 x 16",
+          "siatka Pattern X"
+        ],
+        "answer": "Pattern X ma 16 rzędów i 16 kolumn: 256 pól, w tym 16 Energy Fields (po 4 każdego typu) i 240 neutralnych. Ruch i odległość określa siatka, a nie wielkość ikon. Pattern X nie ma zagrożeń ani stałych przeszkód."
+      },
+      "fold": {
+        "question": "Jak wyciąć i złożyć stojak robota?",
+        "aliases": [
+          "składanie robota",
+          "zaginanie stojaka",
+          "budowa robota",
+          "stojak jednostki"
+        ],
+        "answer": "Drukuj w skali 100%. Wytnij cały czteroczęściowy pasek po ciągłym obrysie, nie rozdzielając części. Zagnij środek między obrazami robotów, nadrukiem na zewnątrz. Zagnij do środka zakładki GLUE i logo. Przyklej GLUE do tylnej strony zakładki logo, nadruk logo na zewnątrz. Postaw zamknięty trójkątny stojak."
+      },
+      "markers": {
+        "question": "Jak zrobić fizyczne Damage Markers?",
+        "aliases": [
+          "składanie znaczników obrażeń",
+          "robienie znaczników",
+          "wymiary znaczników"
+        ],
+        "answer": "Wytnij pasek 7 × 14 mm z dwiema powierzchniami 7 × 7 mm. Złóż na pół grafiką na zewnątrz i połóż na grzbiecie stojaka. Nie przyklejaj. Sześć znaczników zajmuje 42 mm grzbietu o długości 50 mm, pozostawiając 8 mm."
+      },
+      "track": {
+        "question": "Jak używać fizycznych Damage Markers?",
+        "aliases": [
+          "użycie znaczników obrażeń",
+          "nakładanie znaczników",
+          "zdejmowanie znaczników"
+        ],
+        "answer": "Zacznij bez znaczników. Każdy czerwony oznacza 1 utracony HP, nie 1 pozostały HP. Dodaj jeden za każdy rzeczywiście utracony HP po Shield; zdejmij jeden za każdy odzyskany HP. Usuń robota i znaczniki przy zerowych HP, wpadnięciu do Black Hole lub Ring-Out. Nie przekraczaj aktualnej maksymalnej liczby HP leczeniem."
+      },
+      "equipment": {
+        "question": "Czego potrzebuję do budowy i gry?",
+        "aliases": [
+          "materiały",
+          "wyposażenie",
+          "elementy gry"
+        ],
+        "answer": "Każdy gracz potrzebuje Captain i czterech Combat Robots ze złożonymi stojakami, Damage Markers przy fizycznym śledzeniu oraz panelu AP, wykorzystanych ataków, pól i połączeń. Przygotuj ulepszone modele Captain. Wspólne są pole bitwy, licznik rund i Dice App do kości i zapasów żetonów."
+      },
+      "digital": {
+        "question": "Czy mogę grać bez fizycznych Damage Markers?",
+        "aliases": [
+          "cyfrowe znaczniki",
+          "cyfrowe śledzenie",
+          "bez znaczników obrażeń"
+        ],
+        "answer": "Tak. Przed rozpoczęciem bitwy wybierz cyfrowe śledzenie robotów zamiast fizycznych znaczników. Wybierz frakcję i edycję każdego gracza. Karty cyfrowe śledzą HP i usunięcia; zapisuj faktyczne obrażenia lub leczenie odpowiedniego robota. Fizyczna plansza i stojaki nadal są potrzebne."
+      }
+    }
+  },
+  "sv": {
+    "label": "Skriv ut, bygg och spela",
+    "items": {
+      "print": {
+        "question": "Hur skriver jag ut slagfältet?",
+        "aliases": [
+          "skriv ut karta",
+          "skriv ut spelplan",
+          "tryckeri",
+          "utskriftsskala"
+        ],
+        "answer": "Skriv ut hela kartan i levererade mått, utan sidanpassning eller sträckning. Ett tryckeri rekommenderas: matt eller halvblankt affischpapper 150–200 g/m²; skumskiva eller frontlit PVC-banderollmaterial kan ge en tåligare karta. Kontrollera rutnät, märkningar och att robotställen passar."
+      },
+      "tiles": {
+        "question": "Hur bygger jag kartan hemma?",
+        "aliases": [
+          "skriva ut hemma",
+          "karta i delar",
+          "montera spelplan",
+          "A4 karta",
+          "US Letter karta"
+        ],
+        "answer": "Dela kartan med ett affischutskriftsverktyg i delar med samma skala. Skriv ut kantlöst om möjligt eller skär bort marginaler. Laminera delarna om du vill. Lägg dem i ordning med trycksidan upp, passa ihop alla rutnätslinjer, fäst skarvarna och förstärk baksidan med tejp i båda riktningarna. Lägg kartan plant och kontrollera den. Antalet delar varierar."
+      },
+      "grid": {
+        "question": "Hur många rutor har slagfältet?",
+        "aliases": [
+          "kartans rutnät",
+          "spelplanens storlek",
+          "16 x 16",
+          "Pattern X rutnät"
+        ],
+        "answer": "Pattern X har 16 rader och 16 kolumner: 256 rutor, varav 16 Energy Fields (4 per typ) och 240 neutrala rutor. Rutnätet bestämmer rörelse och avstånd, inte ikonernas storlek. Pattern X saknar faror och fasta hinder."
+      },
+      "fold": {
+        "question": "Hur klipper och viker jag ett robotställ?",
+        "aliases": [
+          "vika robot",
+          "vika ställ",
+          "bygga robot",
+          "robotställ"
+        ],
+        "answer": "Skriv ut i 100%. Klipp ut hela remsan med fyra paneler längs den heldragna ytterlinjen utan att dela panelerna. Vik mitten mellan robotbilderna med trycket utåt. Vik GLUE-fliken och logofliken inåt. Limma GLUE mot logoflikens baksida med tryckt logo utåt. Ställ det slutna triangulära stället upp."
+      },
+      "markers": {
+        "question": "Hur gör jag fysiska Damage Markers?",
+        "aliases": [
+          "vika skademarkörer",
+          "göra markörer",
+          "markörstorlek"
+        ],
+        "answer": "Klipp en remsa på 7 × 14 mm med två ytor på 7 × 7 mm. Vik på mitten med bilden utåt och lägg över ställets ås. Limma inte markörerna. Sex markörer upptar 42 mm av den 50 mm långa åsen, med 8 mm kvar."
+      },
+      "track": {
+        "question": "Hur använder jag fysiska Damage Markers?",
+        "aliases": [
+          "använda skademarkörer",
+          "placera markörer",
+          "ta bort markörer"
+        ],
+        "answer": "Börja utan markörer. Varje röd markör betyder 1 förlorad HP, inte 1 kvarvarande HP. Lägg till en per faktiskt förlorad HP efter Shield; ta bort en per återställd HP. Ta bort roboten och markörerna vid noll HP, fall i Black Hole eller Ring-Out. Läk aldrig över aktuellt max-HP."
+      },
+      "equipment": {
+        "question": "Vad behöver jag för att bygga och spela?",
+        "aliases": [
+          "material",
+          "utrustning",
+          "spelkomponenter"
+        ],
+        "answer": "Varje spelare behöver en Captain och fyra Combat Robots med vikta ställ, Damage Markers vid fysisk registrering och en panel för AP, använda attacker, fält och länkar. Ha uppgraderade Captain-modeller redo. Dela slagfält, rundräknare och Dice App för tärningar och lagrade brickor."
+      },
+      "digital": {
+        "question": "Kan jag spela utan fysiska Damage Markers?",
+        "aliases": [
+          "digitala markörer",
+          "digital robotspårning",
+          "utan skademarkörer"
+        ],
+        "answer": "Ja. Välj digital robotspårning i stället för fysiska markörer före striden. Välj varje spelares fraktion och utgåva. De digitala korten följer HP och borttagningar; registrera faktisk skada eller läkning på rätt robot. Det fysiska slagfältet och robotställen används fortfarande."
+      }
+    }
+  },
+  "da": {
+    "label": "Print, byg og spil",
+    "items": {
+      "print": {
+        "question": "Hvordan printer jeg slagmarken?",
+        "aliases": [
+          "print kort",
+          "print spilleplade",
+          "trykkeri",
+          "printskala"
+        ],
+        "answer": "Print hele kortet i de leverede mål uden sidetilpasning eller strækning. Et trykkeri anbefales: mat eller halvblankt plakatpapir på 150–200 g/m²; skumplade eller frontlit PVC-bannermateriale kan give et mere robust kort. Kontrollér gitter, mærkater og at robotstativerne passer."
+      },
+      "tiles": {
+        "question": "Hvordan bygger jeg kortet hjemme?",
+        "aliases": [
+          "print hjemme",
+          "kort i dele",
+          "saml spilleplade",
+          "A4 kort",
+          "US Letter kort"
+        ],
+        "answer": "Opdel kortet med et plakatprintværktøj i dele med samme skala. Print uden kant om muligt, eller skær margenerne væk. Laminér eventuelt delene. Læg dem i rækkefølge med trykket opad, ret alle gitterlinjer ind, fastgør samlingerne og forstærk bagsiden med tape i begge retninger. Læg kortet fladt og kontrollér det. Antallet af dele varierer."
+      },
+      "grid": {
+        "question": "Hvor mange felter har slagmarken?",
+        "aliases": [
+          "kortgitter",
+          "spillepladens størrelse",
+          "16 x 16",
+          "Pattern X gitter"
+        ],
+        "answer": "Pattern X har 16 rækker og 16 kolonner: 256 felter, heraf 16 Energy Fields (4 pr. type) og 240 neutrale felter. Gitteret bestemmer bevægelse og afstand, ikke ikonernes størrelse. Pattern X har ingen farer eller faste forhindringer."
+      },
+      "fold": {
+        "question": "Hvordan klipper og folder jeg en robotstander?",
+        "aliases": [
+          "fold robot",
+          "fold stander",
+          "byg robot",
+          "robotstander"
+        ],
+        "answer": "Print i 100%. Klip hele strimlen med fire paneler ud langs den fuldt optrukne yderlinje uden at skille panelerne ad. Fold midten mellem robotbillederne med trykket udad. Fold GLUE-flappen og logoflappen indad. Lim GLUE på bagsiden af logoflappen med logoet udad. Stil den lukkede trekantede stander op."
+      },
+      "markers": {
+        "question": "Hvordan laver jeg fysiske Damage Markers?",
+        "aliases": [
+          "fold skadesmarkører",
+          "lav markører",
+          "markørstørrelse"
+        ],
+        "answer": "Klip en strimmel på 7 × 14 mm med to flader på 7 × 7 mm. Fold på midten med billedet udad, og læg den over standerens ryg. Lim ikke markørerne. Seks markører fylder 42 mm af den 50 mm lange ryg og efterlader 8 mm."
+      },
+      "track": {
+        "question": "Hvordan bruger jeg fysiske Damage Markers?",
+        "aliases": [
+          "brug skadesmarkører",
+          "placér markører",
+          "fjern markører"
+        ],
+        "answer": "Start uden markører. Hver rød markør betyder 1 mistet HP, ikke 1 resterende HP. Tilføj én per faktisk mistet HP efter Shield; fjern én per genvundet HP. Fjern robotten og markørerne ved nul HP, fald i Black Hole eller Ring-Out. Helbred aldrig over det aktuelle maksimum."
+      },
+      "equipment": {
+        "question": "Hvad skal jeg bruge for at bygge og spille?",
+        "aliases": [
+          "materialer",
+          "udstyr",
+          "spildele"
+        ],
+        "answer": "Hver spiller skal have én Captain og fire Combat Robots med foldede standere, Damage Markers ved fysisk registrering og et panel til AP, brugte angreb, felter og links. Hav opgraderede Captain-modeller klar. Del slagmark, rundetæller og Dice App til terninger og gemte brikker."
+      },
+      "digital": {
+        "question": "Kan jeg spille uden fysiske Damage Markers?",
+        "aliases": [
+          "digitale markører",
+          "digital robotregistrering",
+          "uden skadesmarkører"
+        ],
+        "answer": "Ja. Vælg digital robotregistrering frem for fysiske markører, før kampen starter. Vælg hver spillers fraktion og udgave. De digitale kort registrerer HP og fjernede robotter; registrér faktisk skade eller helbredelse på den korrekte robot. Den fysiske slagmark og robotstanderne bruges stadig."
+      }
+    }
+  },
+  "nb": {
+    "label": "Skriv ut, bygg og spill",
+    "items": {
+      "print": {
+        "question": "Hvordan skriver jeg ut slagmarken?",
+        "aliases": [
+          "skriv ut kart",
+          "skriv ut spillebrett",
+          "trykkeri",
+          "utskriftsskala"
+        ],
+        "answer": "Skriv ut hele kartet i de leverte målene uten sidetilpasning eller strekking. Et trykkeri anbefales: matt eller halvblankt plakatpapir på 150–200 g/m²; skumplate eller frontlit PVC-bannermateriale kan gi et mer robust kart. Sjekk rutenett, merking og at robotstativene passer."
+      },
+      "tiles": {
+        "question": "Hvordan bygger jeg kartet hjemme?",
+        "aliases": [
+          "utskrift hjemme",
+          "kart i deler",
+          "monter spillebrett",
+          "A4 kart",
+          "US Letter kart"
+        ],
+        "answer": "Del kartet med et plakatutskriftsverktøy i deler med samme skala. Skriv ut kantløst om mulig eller skjær bort margene. Laminer delene om ønskelig. Legg dem i rekkefølge med trykket opp, rett inn rutenettlinjene, fest skjøtene og forsterk baksiden med tape i begge retninger. Legg kartet flatt og sjekk det. Antallet deler varierer."
+      },
+      "grid": {
+        "question": "Hvor mange ruter har slagmarken?",
+        "aliases": [
+          "kartets rutenett",
+          "brettstørrelse",
+          "16 x 16",
+          "Pattern X rutenett"
+        ],
+        "answer": "Pattern X har 16 rader og 16 kolonner: 256 ruter, inkludert 16 Energy Fields (4 per type) og 240 nøytrale ruter. Rutenettet bestemmer bevegelse og avstand, ikke ikonenes størrelse. Pattern X har ingen farer eller faste hindringer."
+      },
+      "fold": {
+        "question": "Hvordan klipper og bretter jeg et robotstativ?",
+        "aliases": [
+          "brett robot",
+          "brett stativ",
+          "bygg robot",
+          "robotstativ"
+        ],
+        "answer": "Skriv ut i 100%. Klipp ut hele remsen med fire paneler langs den heltrukne ytterlinjen uten å skille panelene. Brett midten mellom robotbildene med trykket utover. Brett GLUE-klaffen og logoklaffen innover. Lim GLUE på baksiden av logoklaffen med logoen ut. Sett det lukkede trekantstativet opp."
+      },
+      "markers": {
+        "question": "Hvordan lager jeg fysiske Damage Markers?",
+        "aliases": [
+          "brett skademarkører",
+          "lag markører",
+          "markørstørrelse"
+        ],
+        "answer": "Klipp en remse på 7 × 14 mm med to flater på 7 × 7 mm. Brett på midten med bildet utover og legg over stativets møne. Ikke lim markørene. Seks markører dekker 42 mm av det 50 mm lange mønet, slik at 8 mm er ledig."
+      },
+      "track": {
+        "question": "Hvordan bruker jeg fysiske Damage Markers?",
+        "aliases": [
+          "bruk skademarkører",
+          "plasser markører",
+          "fjern markører"
+        ],
+        "answer": "Start uten markører. Hver rød markør betyr 1 tapt HP, ikke 1 gjenværende HP. Legg til én per faktisk tapt HP etter Shield; fjern én per gjenopprettet HP. Fjern roboten og markørene ved null HP, fall i Black Hole eller Ring-Out. Ikke helbred over gjeldende maksimal HP."
+      },
+      "equipment": {
+        "question": "Hva trenger jeg for å bygge og spille?",
+        "aliases": [
+          "materialer",
+          "utstyr",
+          "spillkomponenter"
+        ],
+        "answer": "Hver spiller trenger én Captain og fire Combat Robots med brettede stativer, Damage Markers ved fysisk registrering og et panel for AP, brukte angrep, felt og lenker. Ha oppgraderte Captain-modeller klare. Del slagmark, rundeteller og Dice App for terninger og lagrede brikker."
+      },
+      "digital": {
+        "question": "Kan jeg spille uten fysiske Damage Markers?",
+        "aliases": [
+          "digitale markører",
+          "digital robotsporing",
+          "uten skademarkører"
+        ],
+        "answer": "Ja. Velg digital robotsporing fremfor fysiske markører før kampen starter. Velg hver spillers fraksjon og utgave. De digitale kortene registrerer HP og fjerning; registrer faktisk skade eller helbredelse på riktig robot. Den fysiske slagmarken og robotstativene brukes fortsatt."
+      }
+    }
+  },
+  "tr": {
+    "label": "Yazdır, yap ve oyna",
+    "items": {
+      "print": {
+        "question": "Savaş alanını nasıl yazdırırım?",
+        "aliases": [
+          "harita yazdır",
+          "oyun tahtası yazdır",
+          "matbaa",
+          "baskı ölçeği"
+        ],
+        "answer": "Haritanın tamamını verilen ölçülerde, sayfaya sığdırmadan veya esnetmeden yazdır. Matbaa önerilir: 150–200 g/m² mat veya yarı parlak poster kâğıdı; daha dayanıklı harita için köpük levha veya frontlit PVC branda kullanılabilir. Izgarayı, etiketleri ve robot standlarının sığdığını kontrol et."
+      },
+      "tiles": {
+        "question": "Haritayı evde nasıl birleştiririm?",
+        "aliases": [
+          "evde baskı",
+          "parçalı harita",
+          "harita birleştir",
+          "A4 harita",
+          "US Letter harita"
+        ],
+        "answer": "Poster yazdırma aracıyla haritayı aynı ölçekte parçalara böl. Mümkünse kenarlıksız yazdır veya kenarları kes. İstersen parçaları lamine et. Baskılı yüzleri yukarı gelecek şekilde sırala, tüm ızgara çizgilerini hizala, birleşimleri sabitle ve arkadan iki yönde bantla güçlendir. Haritayı düz serip kontrol et. Parça sayısı değişir."
+      },
+      "grid": {
+        "question": "Savaş alanında kaç kare var?",
+        "aliases": [
+          "harita ızgarası",
+          "tahta boyutu",
+          "16 x 16",
+          "Pattern X ızgara"
+        ],
+        "answer": "Pattern X 16 satır ve 16 sütundan oluşur: 256 kare, bunların 16 tanesi Energy Fields (her türden 4) ve 240 tanesi nötrdür. Hareketi ve mesafeyi simgelerin boyutu değil ızgara belirler. Pattern X üzerinde tehlike veya katı engel yoktur."
+      },
+      "fold": {
+        "question": "Robot standını nasıl kesip katlarım?",
+        "aliases": [
+          "robot katla",
+          "stand katla",
+          "robot yap",
+          "robot standı"
+        ],
+        "answer": "%100 ölçekte yazdır. Dört panelli şeridin tamamını düz dış çizgiden kes, panelleri ayırma. Robot görsellerinin arasındaki ortayı baskılar dışa bakacak şekilde katla. GLUE ve takım logosu kulakçıklarını içe katla. GLUE kulakçığını logo kulakçığının arkasına, basılı logo dışa bakacak şekilde yapıştır. Kapalı üçgen standı dik konuma getir."
+      },
+      "markers": {
+        "question": "Fiziksel Damage Markers nasıl yapılır?",
+        "aliases": [
+          "hasar işaretleri katla",
+          "işaret yap",
+          "işaret boyutu"
+        ],
+        "answer": "İki 7 × 7 mm yüzü olan 7 × 14 mm şerit kes. Ortasından görsel dışa bakacak şekilde katla ve standın sırtına yerleştir. İşaretleri yapıştırma. Altı işaret 50 mm sırtın 42 mm bölümünü kaplar, 8 mm boşluk kalır."
+      },
+      "track": {
+        "question": "Fiziksel Damage Markers nasıl kullanılır?",
+        "aliases": [
+          "hasar işaretleri kullan",
+          "işaret yerleştir",
+          "işaret kaldır"
+        ],
+        "answer": "İşaretsiz başla. Her kırmızı işaret 1 kalan HP değil, 1 kaybedilen HP demektir. Shield sonrası gerçekten kaybedilen her HP için bir işaret ekle; geri kazanılan her HP için birini kaldır. HP sıfırsa, Black Hole düşüşünde veya Ring-Out olursa robotu ve işaretleri kaldır. Mevcut maksimum HP üzerinde iyileştirme yapma."
+      },
+      "equipment": {
+        "question": "Yapmak ve oynamak için ne gerekli?",
+        "aliases": [
+          "malzemeler",
+          "ekipman",
+          "oyun parçaları"
+        ],
+        "answer": "Her oyuncuya bir Captain ve dört Combat Robots, katlanmış standlar, fiziksel takipte Damage Markers ve AP, kullanılmış saldırılar, alanlar ve bağlantılar için panel gerekir. Yükseltilmiş Captain modellerini hazır tut. Savaş alanı, tur sayacı ve zarlar ile saklanan jetonlar için Dice App ortak kullanılır."
+      },
+      "digital": {
+        "question": "Fiziksel Damage Markers olmadan oynayabilir miyim?",
+        "aliases": [
+          "dijital işaretler",
+          "dijital robot takibi",
+          "hasar işareti olmadan"
+        ],
+        "answer": "Evet. Savaşa başlamadan fiziksel işaretler yerine dijital robot takibini seç. Her oyuncunun fraksiyonunu ve sürümünü seç. Dijital kartlar HP ve oyun dışı kalmayı izler; gerçek hasarı veya iyileşmeyi ilgili robota kaydet. Fiziksel savaş alanı ve robot standları kullanılmaya devam eder."
+      }
+    }
+  },
+  "el": {
+    "label": "Εκτύπωση, κατασκευή και παιχνίδι",
+    "items": {
+      "print": {
+        "question": "Πώς εκτυπώνω το πεδίο μάχης;",
+        "aliases": [
+          "εκτύπωση χάρτη",
+          "εκτύπωση ταμπλό",
+          "τυπογραφείο",
+          "κλίμακα εκτύπωσης"
+        ],
+        "answer": "Εκτύπωσε ολόκληρο τον χάρτη στις παρεχόμενες διαστάσεις, χωρίς προσαρμογή στη σελίδα ή παραμόρφωση. Συνιστάται τυπογραφείο: ματ ή ημιγυαλιστερό χαρτί αφίσας 150–200 g/m². Για ανθεκτικότερο χάρτη μπορείς να χρησιμοποιήσεις αφρώδη πλάκα ή υλικό banner PVC frontlit. Έλεγξε το πλέγμα, τις ενδείξεις και ότι χωρούν οι βάσεις."
+      },
+      "tiles": {
+        "question": "Πώς συναρμολογώ τον χάρτη στο σπίτι;",
+        "aliases": [
+          "εκτύπωση στο σπίτι",
+          "χάρτης σε τμήματα",
+          "συναρμολόγηση χάρτη",
+          "χάρτης A4",
+          "χάρτης US Letter"
+        ],
+        "answer": "Χώρισε τον χάρτη σε τμήματα με εργαλείο εκτύπωσης αφίσας, όλα στην ίδια κλίμακα. Εκτύπωσε χωρίς περιθώρια αν γίνεται ή κόψε τα περιθώρια. Προαιρετικά πλαστικοποίησε τα τμήματα. Τοποθέτησέ τα με τη σειρά, με την εκτύπωση προς τα πάνω, ευθυγράμμισε το πλέγμα, στερέωσε τις ενώσεις και ενίσχυσε την πίσω πλευρά με ταινία και προς τις δύο κατευθύνσεις. Άπλωσε και έλεγξε τον χάρτη. Ο αριθμός τμημάτων ποικίλλει."
+      },
+      "grid": {
+        "question": "Πόσα τετράγωνα έχει το πεδίο μάχης;",
+        "aliases": [
+          "πλέγμα χάρτη",
+          "μέγεθος ταμπλό",
+          "16 x 16",
+          "πλέγμα Pattern X"
+        ],
+        "answer": "Το Pattern X έχει 16 σειρές και 16 στήλες: 256 τετράγωνα, από τα οποία 16 Energy Fields (4 ανά τύπο) και 240 ουδέτερα. Το πλέγμα καθορίζει τη μετακίνηση και την απόσταση, όχι το μέγεθος των εικονιδίων. Το Pattern X δεν έχει κινδύνους ή στερεά εμπόδια."
+      },
+      "fold": {
+        "question": "Πώς κόβω και διπλώνω τη βάση ενός ρομπότ;",
+        "aliases": [
+          "δίπλωμα ρομπότ",
+          "δίπλωμα βάσης",
+          "κατασκευή ρομπότ",
+          "βάση ρομπότ"
+        ],
+        "answer": "Εκτύπωσε στο 100%. Κόψε τη λωρίδα τεσσάρων πάνελ κατά μήκος της συνεχούς εξωτερικής γραμμής, χωρίς να τα χωρίσεις. Δίπλωσε στο κέντρο ανάμεσα στις εικόνες των ρομπότ με την εκτύπωση προς τα έξω. Δίπλωσε προς τα μέσα τα πτερύγια GLUE και λογότυπου. Κόλλησε το GLUE στην πίσω πλευρά του πτερυγίου λογότυπου, με το λογότυπο έξω. Στήσε την κλειστή τριγωνική βάση όρθια."
+      },
+      "markers": {
+        "question": "Πώς φτιάχνω φυσικά Damage Markers;",
+        "aliases": [
+          "δίπλωμα δεικτών ζημιάς",
+          "κατασκευή δεικτών",
+          "μέγεθος δεικτών"
+        ],
+        "answer": "Κόψε λωρίδα 7 × 14 mm με δύο όψεις 7 × 7 mm. Δίπλωσε στη μέση με την εικόνα προς τα έξω και τοποθέτησε στη ράχη της βάσης. Μην κολλάς τους δείκτες. Έξι δείκτες καταλαμβάνουν 42 mm της ράχης των 50 mm, αφήνοντας 8 mm ελεύθερα."
+      },
+      "track": {
+        "question": "Πώς χρησιμοποιώ φυσικά Damage Markers;",
+        "aliases": [
+          "χρήση δεικτών ζημιάς",
+          "τοποθέτηση δεικτών",
+          "αφαίρεση δεικτών"
+        ],
+        "answer": "Ξεκίνησε χωρίς δείκτες. Κάθε κόκκινος δείκτης σημαίνει 1 χαμένο HP, όχι 1 εναπομείναν HP. Πρόσθεσε έναν για κάθε HP που χάνεται πραγματικά μετά το Shield και αφαίρεσε έναν για κάθε HP που ανακτάται. Αφαίρεσε το ρομπότ και τους δείκτες στα μηδέν HP, σε πτώση σε Black Hole ή Ring-Out. Μην υπερβαίνεις τα τρέχοντα μέγιστα HP με θεραπεία."
+      },
+      "equipment": {
+        "question": "Τι χρειάζομαι για κατασκευή και παιχνίδι;",
+        "aliases": [
+          "υλικά",
+          "εξοπλισμός",
+          "εξαρτήματα παιχνιδιού"
+        ],
+        "answer": "Κάθε παίκτης χρειάζεται έναν Captain και τέσσερα Combat Robots με διπλωμένες βάσεις, Damage Markers για φυσική καταγραφή και πίνακα για AP, χρησιμοποιημένες επιθέσεις, πεδία και συνδέσεις. Έχε έτοιμα τα αναβαθμισμένα μοντέλα Captain. Μοιράζεστε πεδίο μάχης, μετρητή γύρων και Dice App για ζάρια και αποθηκευμένες μάρκες."
+      },
+      "digital": {
+        "question": "Μπορώ να παίξω χωρίς φυσικά Damage Markers;",
+        "aliases": [
+          "ψηφιακοί δείκτες",
+          "ψηφιακή καταγραφή",
+          "χωρίς δείκτες ζημιάς"
+        ],
+        "answer": "Ναι. Πριν αρχίσει η μάχη, επίλεξε ψηφιακή καταγραφή ρομπότ αντί φυσικών δεικτών. Επίλεξε παράταξη και έκδοση κάθε παίκτη. Οι ψηφιακές κάρτες καταγράφουν HP και απομάκρυνση· σημείωσε πραγματική ζημιά ή θεραπεία στο αντίστοιχο ρομπότ. Το φυσικό πεδίο και οι βάσεις χρησιμοποιούνται ακόμη."
+      }
+    }
+  },
+  "ar": {
+    "label": "اطبع وابن والعب",
+    "items": {
+      "print": {
+        "question": "كيف أطبع ساحة المعركة؟",
+        "aliases": [
+          "طباعة الخريطة",
+          "طباعة اللوحة",
+          "مطبعة",
+          "مقياس الطباعة"
+        ],
+        "answer": "اطبع الخريطة كاملة بالأبعاد المرفقة، بلا ضبط تلقائي لتناسب الصفحة أو تمديد. يوصى بمطبعة محترفة: ورق ملصقات مطفي أو نصف لامع بوزن 150–200 g/m²، ويمكن استخدام لوح رغوي أو لافتة PVC frontlit لخريطة أكثر متانة. تحقق من الشبكة والتسميات وملاءمة حوامل الروبوتات."
+      },
+      "tiles": {
+        "question": "كيف أجمع الخريطة في المنزل؟",
+        "aliases": [
+          "طباعة منزلية",
+          "خريطة مجزأة",
+          "تجميع الخريطة",
+          "خريطة A4",
+          "خريطة US Letter"
+        ],
+        "answer": "قسّم الخريطة إلى أجزاء بأداة طباعة الملصقات وبالمقياس نفسه لكل جزء. اطبع من دون حواف إن أمكن أو قص الهوامش. يمكنك تغليف الأجزاء. رتّبها والوجه المطبوع للأعلى، وطابق خطوط الشبكة وثبّت الوصلات وعزز الخلف بشريط لاصق في الاتجاهين. افرد الخريطة وتحقق منها. يختلف عدد الأجزاء."
+      },
+      "grid": {
+        "question": "كم مربعاً في ساحة المعركة؟",
+        "aliases": [
+          "شبكة الخريطة",
+          "حجم اللوحة",
+          "16 x 16",
+          "شبكة Pattern X"
+        ],
+        "answer": "تضم Pattern X عدد 16 صفاً و16 عموداً: 256 مربعاً منها 16 Energy Fields (عدد 4 لكل نوع) و240 مربعاً محايداً. تحدد الشبكة الحركة والمسافة وليس حجم رموز الطاقة. لا توجد مخاطر أو عوائق صلبة في Pattern X."
+      },
+      "fold": {
+        "question": "كيف أقص وأطوي حامل الروبوت؟",
+        "aliases": [
+          "طي الروبوت",
+          "طي الحامل",
+          "بناء روبوت",
+          "حامل الروبوت"
+        ],
+        "answer": "اطبع بمقياس 100%. قص الشريط الكامل ذا اللوحات الأربع على طول المحيط المتصل وأبقها معاً. اطوِ الوسط بين صورتي الروبوت بحيث يكون الوجه المطبوع للخارج. اطوِ لساني GLUE والشعار للداخل. ألصق GLUE بظهر لسان الشعار مع إبقاء الشعار المطبوع للخارج. أقم الحامل المثلث المغلق."
+      },
+      "markers": {
+        "question": "كيف أصنع Damage Markers المادية؟",
+        "aliases": [
+          "طي علامات الضرر",
+          "صنع العلامات",
+          "حجم العلامات"
+        ],
+        "answer": "قص شريطاً بحجم 7 × 14 mm بوجهين قياس كل منهما 7 × 7 mm. اطوه في المنتصف والصورة للخارج وضعه على حافة الحامل العليا. لا تلصق العلامات. تشغل ست علامات 42 mm من الحافة البالغ طولها 50 mm، وتترك 8 mm فارغة."
+      },
+      "track": {
+        "question": "كيف أستخدم Damage Markers المادية؟",
+        "aliases": [
+          "استخدام علامات الضرر",
+          "وضع العلامات",
+          "إزالة العلامات"
+        ],
+        "answer": "ابدأ بلا علامات. كل علامة حمراء تعني فقدان 1 HP وليس بقاء 1 HP. أضف علامة لكل HP مفقود فعلياً بعد Shield وأزل واحدة لكل HP مستعاد. أزل الروبوت وعلاماته عند وصول HP للصفر أو السقوط في Black Hole أو حدوث Ring-Out. لا تتجاوز الحد الأقصى الحالي لـ HP عند الشفاء."
+      },
+      "equipment": {
+        "question": "ماذا أحتاج للبناء واللعب؟",
+        "aliases": [
+          "المواد",
+          "المعدات",
+          "مكونات اللعبة"
+        ],
+        "answer": "يحتاج كل لاعب إلى Captain واحد وأربعة Combat Robots بحوامل مطوية، وDamage Markers عند التتبع المادي، ولوحة لتسجيل AP والهجمات المستخدمة والحقول والروابط. جهّز نماذج Captain المطورة. شارك ساحة المعركة وعداد الجولات وDice App للنرد والرموز المخزنة."
+      },
+      "digital": {
+        "question": "هل يمكن اللعب دون Damage Markers مادية؟",
+        "aliases": [
+          "علامات رقمية",
+          "تتبع الروبوت رقمي",
+          "دون علامات الضرر"
+        ],
+        "answer": "نعم. قبل بدء المعركة اختر التتبع الرقمي للروبوتات بدلاً من العلامات المادية. اختر فصيل كل لاعب وإصداره. تسجل البطاقات الرقمية HP والإزالة؛ سجّل الضرر الفعلي أو الشفاء على الروبوت المعني. تظل ساحة المعركة المادية وحوامل الروبوتات مستخدمة."
+      }
+    }
+  }
+}

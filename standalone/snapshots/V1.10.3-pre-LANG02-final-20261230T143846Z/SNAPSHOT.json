@@ -1,0 +1,170 @@
+{
+  "snapshot": "standalone/snapshots/V1.10.3-pre-LANG02-final-20261230T143846Z",
+  "timestamp": "2026-12-30T14:38:46.778Z",
+  "app_version_before": "v1.10.3",
+  "release_imported": "LANG-02 FINAL + ATOM-04 consolidated",
+  "baseline": "titan-steel-roll(9).zip",
+  "baseline_sha256": "04f406accfa4f6168f943106bd0489a0a2a2851652ae3e615d0997b085c454d4",
+  "files": [
+    {
+      "path": "public/titan/illustrations/build_page_05.webp",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "public/titan/illustrations/build_page_06.webp",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "public/titan/illustrations/build_page_07.webp",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "public/titan/illustrations/build_page_08.webp",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/atom/endpoint.js",
+      "sha256_before": "0dd82da5499395d32dfa640bc3431dd61102de4e2780a3a33c5d6359c4b23bd7",
+      "action": "update"
+    },
+    {
+      "path": "src/atom/knowledge.js",
+      "sha256_before": "09a709a1889e0cb5dec499589145a2d8eb10fadb8af326608da7afd62fccb489",
+      "action": "update"
+    },
+    {
+      "path": "src/components/titan/AskAtom.jsx",
+      "sha256_before": "754ad4796d9f8cc820676d2dca782a8dfd8502559e6cc2c998e3ba3e431bb7c3",
+      "action": "update"
+    },
+    {
+      "path": "src/components/titan/atom.css",
+      "sha256_before": "6bb51804df2e074d96ffea3fa405b9b16ef4b5523fc2a3ccd9c1fba9342b1a14",
+      "action": "update"
+    },
+    {
+      "path": "src/i18n/content/atom-messages.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/i18n/content/construction.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/i18n/content/construction.json",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/i18n/content/manifest.js",
+      "sha256_before": "a8d6bc07c21b2ae5f0fad0dbcceeb298b7633bd99eb55ece0b826b95c8388f0a",
+      "action": "update"
+    },
+    {
+      "path": "src/i18n/content/pages/ar.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/i18n/content/pages/da.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/i18n/content/pages/de.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/i18n/content/pages/el.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/i18n/content/pages/es.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/i18n/content/pages/fr.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/i18n/content/pages/index.js",
+      "sha256_before": "fcb80105953fb2f19194d33b1f0395dd357284ed40f4617919ffdd93da31b448",
+      "action": "update"
+    },
+    {
+      "path": "src/i18n/content/pages/it.js",
+      "sha256_before": "209e98f2a38927ed61dc4d5fd84b54d9dc29471dbe742adcf495b7825ff61b00",
+      "action": "update"
+    },
+    {
+      "path": "src/i18n/content/pages/nb.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/i18n/content/pages/nl.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/i18n/content/pages/pl.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/i18n/content/pages/pt.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/i18n/content/pages/sv.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "src/i18n/content/pages/tr.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "standalone/ATOM-04_IMPLEMENTATION_REPORT.md",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "standalone/LANG-02_FINAL_REPORT.md",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "standalone/tests/construction.test.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "standalone/tests/i18n.test.js",
+      "sha256_before": "16cd16fac28854deb029abcf4cee6f558262b51686a0fcd75b688d8a247a5102",
+      "action": "update"
+    },
+    {
+      "path": "standalone/tests/lang02-final.test.js",
+      "sha256_before": null,
+      "action": "create"
+    },
+    {
+      "path": "standalone/tests/pages.test.js",
+      "sha256_before": "c672b7bbaa2118af52a1b2ca5205bd167f0f97331cd2562a5080d2fabf21baa5",
+      "action": "update"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "ViewsExpense",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "cents": {
+      "type": "integer"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date",
+    "category",
+    "cents",
+    "note"
+  ],
+  "rls": {
+    "create": false,
+    "read": false,
+    "update": false,
+    "delete": false
+  }
+}

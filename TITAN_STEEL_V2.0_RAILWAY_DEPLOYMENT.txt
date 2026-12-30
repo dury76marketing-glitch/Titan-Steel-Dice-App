@@ -1,0 +1,39 @@
+TITAN STEEL V2.0 — COMMERCIAL PRODUCTION RELEASE / DEPLOYMENT
+Date: 2026-12-30
+Read before release. Nothing has been deployed.
+
+1. Source
+Extract TITAN_STEEL_V2.0_PRODUCTION_SOURCE.zip into a clean directory, with Dockerfile and railway.json at repository root. This is the complete source export, not a Base44 incremental import. Keep the existing Base44 application and its saved data untouched. The Railway runtime is independent of Base44, no runtime AI, voice, translation, paid analytics or Base44 credits. Railway hosting and volume charges still apply.
+Official Rulebook V1.24, all 14 launch languages, Learn Mode, ATOM HELPS and assets are retained.
+
+2. Local production verification
+Use Node 24, or build the container with Docker:
+  docker build -t titan-steel:v2.0 .
+  docker run --rm -p 3000:3000 -v titan-steel-data:/data titan-steel:v2.0
+  curl -fsS http://localhost:3000/health
+Open http://localhost:3000/ and /views. PIN initially 1976. Change PIN immediately inside the dashboard; no manual signing secret or additional account required. The server generates a signing key on first start and stores it in SQLite. The simple PIN is intentionally only a four-digit barrier, with durable attempt throttling and signed HttpOnly Secure session cookie. Use HTTPS for public access. Never expose the volume or DB.
+Restart with the same named volume and verify PIN and expense data. Do not mount an empty replacement volume for an existing deployment.
+
+3. Railway deployment (owner executes only after approval)
+Create or use the chosen Railway service. Source = extracted repository root with root Dockerfile and railway.json. Configure a persistent Railway volume mounted at exactly /data, one replica, and health check /health. Railway automatically supplies PORT (do not hardcode it); the service binds 0.0.0.0. The Docker boot script grants the node runtime ownership of the mounted data folder and drops privileges; the service refuses to boot on Railway without the expected mount. Configure a public HTTPS domain in Networking. Optional PUBLIC_ORIGIN=https://your-domain.example pins the permitted origin; omit if multiple legitimate domain names are needed. Do not include an ending path. No VIEWS_SECRET/VIEWS_INITIAL_PIN is required; optional VIEWS_INITIAL_PIN is only the initial PIN when no PIN revision is stored.
+Optional ANALYTICS_ENABLED=false disables recording at the server, without affecting gameplay. Enable only when the chosen collection and disclosures are legally permitted. VITE_ANALYTICS_ENABLED=false at build time also disables the frontend. No consent banner is added. GPC/DNT and browser automation are respected. This does not constitute a legal determination.
+Official Railway references:
+https://docs.railway.com/guides/dockerfiles
+https://docs.railway.com/guides/volumes
+https://docs.railway.com/guides/healthchecks
+
+4. Acceptance before commercial release
+- Confirm health 200, HTTPS and /views PIN page (no visible navigation from game); initially 1976; change PIN; old PIN refused; refresh; logout; new PIN works.
+- Open an independent guest browser; no login/analytics banner; start physical then digital game, choose faction and edition; roll, resume after refresh, complete a battle. Verify one start and one completion (not duplicated by reload) and zero active battles after end; allow batching and report cache.
+- Validate today's stats, week, MTD, last month, date ranges, expenses, and CSV export. Compare prior window labels. Confirm no unique-human/new/returning retention claims.
+- Verify that guest browser has no analytics identity cookie or persistent visitor ID; dashboard-only cookie is expected. Check DNT/GPC and runtime off switch.
+- Learn: Game Basics, all lesson stages and quiz, relevant image zoom, language switch (including Arabic RTL). ATOM HELPS opens categories and manual pages; no free-text or voice. Verify 1v1/2v2/FFA and save/restore; on iOS/Android check phone layouts.
+- Restart service against same volume: verify historical stats, expense records, changed PIN. Schedule Railway volume backups. Make an appropriate consistent SQLite backup (use SQLite backup/checkpoint facility or stop the service); do not copy the main SQLite file alone while WAL writes are active. Maintain an independent encrypted backup and test restore.
+- Verify Docker build and real Railway health/volume before routing customer traffic. No actual Docker daemon or Railway deployment was available during this local audit.
+
+5. Analytics semantics and limitations
+Visitors are ephemeral page-load IDs, not unique humans: reload creates a new page-load ID. Visits are observed activity windows. Live = activity in recent 5 minutes. Battle identity is a separate durable UUID persisted with the authoritative game state, not a visitor tracking ID. Canonical battle IDs are deduplicated across loads; old ambiguous IDs remain scoped to their original visitor; earlier events cannot reliably be reconstructed or attributed. Client-side telemetry is best-effort: offline, privacy signals, rapid closing and throttling can cause undercounts. Game still works.
+Partial periods compare equal elapsed Amsterdam dates and local time when possible; no growth percentage for all-time, insufficient or unequal elapsed prior periods. Expenses are manually recorded actual EUR date-based values, not an automatic billing feed. Report supports up to 100,000 stored batch records; beyond that it refuses an incomplete report rather than silently truncating. Plan a scale review/aggregated reporting before approaching this cap. The historic source data itself is not imported: existing Base44 telemetry/expenses/PIN are separate from new SQLite. Existing browser saves are origin-bound; moving to a different domain does not transfer them automatically. Preserve the existing site/domain until customer migration is arranged.
+
+6. Rollback
+Keep unmodified source export titan-steel-roll(20261230-183248).zip and the last working production image. Before updating a running service back up the mounted volume. Roll back application image/source, not the live DB; do not delete, remount or reset the volume unless an approved recovery plan requires it. This release has no destructive migration of local battles. Legacy IDs are upgraded through authoritative CAS only; gameplay fields retained.

@@ -1,0 +1,22 @@
+{
+  "name": "ViewsRevocation",
+  "type": "object",
+  "properties": {
+    "nonce": {
+      "type": "string"
+    },
+    "at": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "nonce",
+    "at"
+  ],
+  "rls": {
+    "create": false,
+    "read": false,
+    "update": false,
+    "delete": false
+  }
+}

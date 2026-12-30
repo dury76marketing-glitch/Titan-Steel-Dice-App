@@ -1,0 +1,26 @@
+{
+  "name": "ViewsConfig",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "at": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "key",
+    "value",
+    "at"
+  ],
+  "rls": {
+    "create": false,
+    "read": false,
+    "update": false,
+    "delete": false
+  }
+}

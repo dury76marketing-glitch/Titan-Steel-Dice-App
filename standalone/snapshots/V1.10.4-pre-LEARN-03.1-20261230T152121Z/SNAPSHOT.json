@@ -1,0 +1,91 @@
+{
+  "snapshot": "standalone/snapshots/V1.10.4-pre-LEARN-03.1-20261230T152121Z",
+  "timestamp": "2026-12-30T15:21:21.966Z",
+  "app_version_before": "v1.10.4 + LEARN-03",
+  "release_imported": "LEARN-03.1 focused visuals",
+  "updated": [
+    {
+      "path": "standalone/tests/learn-visuals.test.js",
+      "sha256_before": "84b3aaca1c60aed558fa92b7cd072012a6216b1bc4ac490c9d08a59b7a7d97f1"
+    },
+    {
+      "path": "standalone/tests/learn_visual_browser.py",
+      "sha256_before": "1ad4cab1931197dab9ddaaf072c2df7caad00aab9e1ca7489aea56d16c11be8e"
+    },
+    {
+      "path": "standalone/tests/verify-learn-visual-render.mjs",
+      "sha256_before": "ebdcaa2de11b9c48f42ba6cdcd66a48fe0f1e0377d7255e7a5122f2dbaef6abf"
+    },
+    {
+      "path": "src/game/learn-visuals.js",
+      "sha256_before": "f10cc14ec307c8ac6f920a72736f32866df8bf82260b4266d726ed2a4df806f3"
+    },
+    {
+      "path": "src/game/learn.js",
+      "sha256_before": "2f42fa316bd39f8f09c8df018719907232cc673e2fa324c01c4a67d83ecc8ed7"
+    },
+    {
+      "path": "src/i18n/content/lessons/fr.js",
+      "sha256_before": "807cc395b2aff248d78ccd6cd043635cd675c9ecbd74c1206bc27b8f7c65fb27"
+    },
+    {
+      "path": "src/i18n/content/lessons/nb.js",
+      "sha256_before": "f077126a8ab2da47d45e7cd20402bd2026078e2afc84149fda2a71ebd1082fd9"
+    },
+    {
+      "path": "src/i18n/content/lessons/ar.js",
+      "sha256_before": "f744b0305c3c72f9573ea84db42d88f4f2832c54a9856c0a42ced3b6c5ca3940"
+    },
+    {
+      "path": "src/i18n/content/lessons/pl.js",
+      "sha256_before": "89f2b4a58f1535c30b93bc1249a8155c45e2b5c9115120810a78457eb6ae82d8"
+    },
+    {
+      "path": "src/i18n/content/lessons/pt.js",
+      "sha256_before": "fb8cf8ee250b20b71356c3aab0804f74997784cc04e7898e33473f1a61ed37d4"
+    },
+    {
+      "path": "src/i18n/content/lessons/nl.js",
+      "sha256_before": "8aa13a6d420d786306e9650ee48f10b29a9a0d20ae58f80c1b7e56b4c21a0897"
+    },
+    {
+      "path": "src/i18n/content/lessons/it.js",
+      "sha256_before": "a7b681acdca2b0fef90b1b304e2c0340b0036ae06a46ea2dba197e0847c6fac2"
+    },
+    {
+      "path": "src/i18n/content/lessons/es.js",
+      "sha256_before": "0b8927da30a0bc3d6770457bd60f65dd0acd690229f646ae43a4cc20dc85d325"
+    },
+    {
+      "path": "src/i18n/content/lessons/sv.js",
+      "sha256_before": "bc6e6de9febee583171fb177f26df5b8e935ac2a7ee5f5ff9256af4fe6aefab3"
+    },
+    {
+      "path": "src/i18n/content/lessons/el.js",
+      "sha256_before": "4bc3734b37bbd28a4847497b3bc0ad3905ca4b2fd9682f7ad9a657bdfd436816"
+    },
+    {
+      "path": "src/i18n/content/lessons/da.js",
+      "sha256_before": "40e50d6161c424861e2c8e2b7bb500fdef12d97afe54fcda0ba469b1be7cb15d"
+    },
+    {
+      "path": "src/i18n/content/lessons/tr.js",
+      "sha256_before": "6bf5ed8acb23d846c19cc3bcaf3b822e259930b1b9798aa2ea12c068d87cf6dd"
+    },
+    {
+      "path": "src/i18n/content/lessons/de.js",
+      "sha256_before": "a5badf7d9de1563941a515d8a43a6b77a0fb5b01d18ecf73384f298e2aff9829"
+    },
+    {
+      "path": "src/components/titan/LearnReferences.jsx",
+      "sha256_before": "db622f1483a3e485ae100794fbca22cbd11b8dc76cea7c6953b9e390147a4d6e"
+    },
+    {
+      "path": "src/components/titan/LearnMode.jsx",
+      "sha256_before": "395edbd6fcb13d38f45e69577a4335868eca8e062417e719f48771fc5fa6e536"
+    }
+  ],
+  "created": [
+    "standalone/LEARN-03.1_REPORT.txt"
+  ]
+}

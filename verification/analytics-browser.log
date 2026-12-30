@@ -1,0 +1,13 @@
+PASS PIN rejects wrong value and permits correct value
+PASS 390 px dashboard fits
+PASS 360 px dashboard fits
+PASS Expense CSV downloaded
+PASS Expense and authenticated session persist on reload
+PASS Changed PIN and logout work
+PASS No analytics consent prompt
+PASS Unique persisted battle ID
+PASS Reload retains exact gameplay battle ID
+PASS Production report deduplicates reload and settles active battle
+PASS No persistent visitor tracking ID or player cookies
+PASS Unavailable retention not fabricated
+PASS No browser runtime errors

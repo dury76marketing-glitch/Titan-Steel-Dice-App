@@ -1,0 +1,30 @@
+{
+  "name": "ViewsBatch",
+  "type": "object",
+  "properties": {
+    "at": {
+      "type": "number"
+    },
+    "visitor": {
+      "type": "string"
+    },
+    "session": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "at",
+    "visitor",
+    "session",
+    "payload"
+  ],
+  "rls": {
+    "create": false,
+    "read": false,
+    "update": false,
+    "delete": false
+  }
+}

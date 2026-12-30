@@ -1,0 +1,23 @@
+.ts-atom{box-sizing:border-box;max-width:950px;margin:12px auto 24px;padding:0!important;overflow:hidden;border:1px solid #47728d;background:linear-gradient(150deg,#26394a,#0c1723 54%,#121d2a);border-radius:14px;box-shadow:inset 0 1px 0 #92c3dd55,0 5px 16px #0007;color:#f1f7ff}
+.ts-atom-trigger{width:100%;display:flex;align-items:center;text-align:left;gap:12px;min-height:84px;padding:8px 14px;border:0;background:linear-gradient(180deg,#314a5e66,#06121c33);color:inherit;cursor:pointer}
+.ts-atom-trigger:focus-visible,.ts-atom button:focus-visible,.ts-atom textarea:focus-visible,.ts-atom select:focus-visible,.ts-atom summary:focus-visible{outline:2px solid #6be3ff;outline-offset:3px}
+.ts-atom-portrait{display:grid;place-items:center;width:68px;height:68px;flex:none;border:1px solid #409ec9;box-shadow:inset 0 0 16px #00a7ff33,0 0 12px #00aaff22;border-radius:12px;background:radial-gradient(ellipse at center,#164060,#07111c 75%)}
+.ts-atom-portrait img{width:65px;height:65px;object-fit:contain;filter:drop-shadow(0 2px 3px #000a)}
+.ts-atom-label{flex:1;min-width:0;display:grid;gap:4px}.ts-atom-label strong{font-size:1.15rem;letter-spacing:.03em}.ts-atom-label small{font-size:.78rem;color:#c3d5e6}
+.ts-atom-chevron{font-size:1.6rem;color:#77dcff;flex:none}
+.ts-atom-content{border-top:1px solid #4f7183;padding:14px;display:grid;gap:12px}
+.ts-atom-form{display:grid;gap:8px}.ts-atom-form label,.ts-atom-manual label{font-size:.86rem;color:#dfeafa;font-weight:600}
+.ts-atom textarea,.ts-atom select{box-sizing:border-box;width:100%;border:1px solid #52748a;border-radius:7px;background:#07111d;color:#eef8ff;padding:10px;font:inherit;font-size:16px}
+.ts-atom textarea{resize:vertical;min-height:65px}
+.ts-atom-actions,.ts-atom-quick{display:flex;gap:8px;flex-wrap:wrap}
+.ts-atom .ts-btn{min-height:44px;white-space:normal;text-align:center;max-width:100%}
+.ts-atom-answer{padding:12px;background:#091624;border-left:3px solid #4cdbff;border-radius:6px;overflow-wrap:anywhere;line-height:1.5}
+.ts-atom-answer p{margin:0 0 10px}.ts-atom-asked{font-weight:700;color:#9ad5ec;font-size:.86rem}
+.ts-atom-sources{display:grid;gap:5px;font-size:.85rem}.ts-atom summary{cursor:pointer;min-height:44px;display:flex;align-items:center;line-height:1.35;color:#a6e2fc}
+.ts-atom pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;background:#0a1018;padding:10px;border:1px solid #3b5062;border-radius:6px;font:inherit;font-size:.82rem;line-height:1.5}
+.ts-atom-manual{padding-top:6px;border-top:1px solid #35546a}
+.ts-atom .ts-note{margin:0;font-size:.78rem;color:#b8c5d1}
+@media(max-width:480px){.ts-atom{margin:10px 8px 20px}.ts-atom-quick .ts-btn{flex:1 1 43%;font-size:.82rem}.ts-atom-content{padding:10px}}
+/* ATOM-03 free text edition: text and citations only, no Listen or voice controls. */
+.ts-atom-build-figure{display:block;width:100%;height:auto;max-width:760px;margin:8px auto;border-radius:6px;border:1px solid #3b5062}
+.ts-help-chapter,.ts-help-children{min-width:0;display:grid;gap:6px}.ts-help-children{padding-inline-start:10px;padding-block:6px}.ts-help-toggle{width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;padding:10px 12px;color:#eaf7ff;background:linear-gradient(#30495b,#142635);border:1px solid #47728d;border-radius:7px;font:inherit;font-weight:650;cursor:pointer;overflow-wrap:anywhere}.ts-help-toggle[aria-expanded=true]{border-color:#65dfff;background:#214458}.ts-help-sub{font-size:.92rem;background:#1a3040}.ts-help-leaf{min-width:0;border-bottom:1px solid #35546a;padding:0 6px}.ts-help-leaf>summary{display:list-item;padding-block:10px;overflow-wrap:anywhere}.ts-help-prose{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;padding:10px;background:#0a1018;border-radius:6px}.ts-atom-trigger{text-align:start}.ts-atom-answer{border-left:0;border-inline-start:3px solid #4cdbff}.ts-help-toggle span:first-child{min-width:0}.ts-atom-build-figure{max-width:100%;height:auto}

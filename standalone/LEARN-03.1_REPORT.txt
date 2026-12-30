@@ -1,0 +1,2 @@
+LEARN-03.1 focused visual correction
+Reviewed all 63 English step prompts against contact sheet of 47 original panels; retained original Ring-Out assets. One reference per step, no supplemental gallery or four-field strip. Construction assets retained for Atom. Corrected obsolete Push boundary quiz option and explanation in 14 languages; answer index unchanged. No gameplay engine changes. 342 tests passed; i18n test module blocked by missing React dependency (25 cases not executed). Vite unavailable; build and browser not run.

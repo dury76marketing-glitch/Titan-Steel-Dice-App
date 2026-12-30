@@ -1,0 +1,4 @@
+PASS en 360px: reference, zoom, focus, Escape, setup images, no horizontal overflow
+PASS ar 360px: reference, zoom, focus, Escape, setup images, no horizontal overflow
+PASS en 390px: reference, zoom, focus, Escape, setup images, no horizontal overflow
+PASS ar 390px: reference, zoom, focus, Escape, setup images, no horizontal overflow

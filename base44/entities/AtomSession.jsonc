@@ -1,0 +1,40 @@
+{
+  "name": "AtomSession",
+  "type": "object",
+  "properties": {
+    "sid": {
+      "type": "string",
+      "description": "Opaque server-issued guest session id."
+    },
+    "expires": {
+      "type": "string",
+      "description": "ISO timestamp after which the session is refused."
+    }
+  },
+  "required": [
+    "sid",
+    "expires"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

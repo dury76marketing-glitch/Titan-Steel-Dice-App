@@ -1,0 +1,43 @@
+{
+  "name": "AtomUsage",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "The signed-in app user this reservation belongs to, when there is one."
+    },
+    "session": {
+      "type": "string",
+      "description": "The guest session id this reservation belongs to, when the caller is anonymous."
+    },
+    "day": {
+      "type": "string",
+      "description": "UTC day key, YYYY-MM-DD, used for the daily caps."
+    }
+  },
+  "required": [
+    "day"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

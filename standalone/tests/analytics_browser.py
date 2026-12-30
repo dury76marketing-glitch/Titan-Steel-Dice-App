@@ -1,0 +1,80 @@
+"""Production standalone HTTP/SQLite browser acceptance. Requires a fresh test database. Never run on production data."""
+import os
+from playwright.sync_api import sync_playwright, expect
+ROOT=os.environ.get("TS_APP","http://127.0.0.1:18751")
+def check(name,condition):
+    assert condition,name
+    print("PASS",name,flush=True)
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM") or "/usr/bin/chromium",args=["--no-sandbox"])
+    ctx=browser.new_context(viewport={"width":390,"height":844},accept_downloads=True)
+    ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false})")
+    errors=[]
+    p=ctx.new_page();p.on("pageerror",lambda e: errors.append(str(e)))
+    p.goto(ROOT+"/views")
+    expect(p.get_by_role("heading",name="Private analytics")).to_be_visible(timeout=20000)
+    p.get_by_label("Four-digit PIN").fill("0000");p.get_by_role("button",name="Open dashboard").click()
+    expect(p.get_by_role("alert")).to_contain_text("Incorrect PIN")
+    p.get_by_label("Four-digit PIN").fill("1976");p.get_by_role("button",name="Open dashboard").click()
+    expect(p.get_by_role("heading",name="Live now")).to_be_visible(timeout=20000)
+    check("PIN rejects wrong value and permits correct value",True)
+    check("390 px dashboard fits",p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+    p.set_viewport_size({"width":360,"height":800})
+    check("360 px dashboard fits",p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+    p.get_by_label("Amount (€)").fill("12.34")
+    p.get_by_label("Note",exact=True).fill("Hosting invoice")
+    p.get_by_role("button",name="Add expense").click()
+    expect(p.get_by_role("cell",name="Hosting invoice")).to_be_visible()
+    p.get_by_role("button",name="Edit",exact=True).click()
+    p.get_by_label("Amount (€)").fill("14.50")
+    p.get_by_role("button",name="Update expense").click()
+    expect(p.get_by_role("cell",name="€14.50")).to_be_visible()
+    with p.expect_download() as downloaded:
+        p.get_by_role("button",name="Export expenses CSV").click()
+    check("Expense CSV downloaded",downloaded.value.suggested_filename=="titan-expenses.csv")
+    p.reload();expect(p.get_by_role("cell",name="Hosting invoice")).to_be_visible()
+    check("Expense and authenticated session persist on reload",True)
+    p.get_by_role("button",name="Change PIN").click()
+    p.get_by_label("Current PIN").fill("1976");p.get_by_label("New PIN").fill("4321");p.get_by_role("button",name="Save PIN").click()
+    expect(p.get_by_label("New PIN")).to_have_count(0)
+    p.get_by_role("button",name="Log out").click();expect(p.get_by_role("heading",name="Private analytics")).to_be_visible()
+    p.get_by_label("Four-digit PIN").fill("4321");p.get_by_role("button",name="Open dashboard").click()
+    expect(p.get_by_role("heading",name="Live now")).to_be_visible()
+    check("Changed PIN and logout work",True)
+    # Separate player profile and actual production API, without a consent banner.
+    player=browser.new_context(viewport={"width":390,"height":844})
+    player.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false})")
+    g=player.new_page();g.on("pageerror",lambda e:errors.append(str(e)));g.goto(ROOT+"/")
+    expect(g.get_by_role("button",name="Game basics",exact=False).first).to_be_visible(timeout=20000)
+    check("No analytics consent prompt",g.get_by_role("button",name="Allow",exact=True).count()==0)
+    g.get_by_role("button",name="Game basics",exact=False).first.click()
+    expect(g.locator('[data-learn04="basics"]')).to_be_visible()
+    g.get_by_role("button",name="ATOM HELPS",exact=False).click()
+    g.get_by_role("button",name="01 · Getting started").click()
+    g.get_by_role("button",name="Play",exact=True).click()
+    g.get_by_role("button",name="Start battle",exact=True).click()
+    expect(g.locator(".ts-die-attack")).to_be_visible()
+    def battleid():
+        return g.evaluate("""async()=>{const r=indexedDB.open('titan-steel-dice',1);const db=await new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=no});const get=db.transaction('battle').objectStore('battle').get('current');const s=await new Promise((ok,no)=>{get.onsuccess=()=>ok(get.result);get.onerror=no});db.close();return s.battleId;}""")
+    b=battleid();check("Unique persisted battle ID",len(b)==36)
+    # Allow batch submission before normal reload (no client-side persistent analytics queue).
+    g.wait_for_timeout(12500)
+    g.reload();g.get_by_role("button",name="Resume battle",exact=True).click()
+    check("Reload retains exact gameplay battle ID",battleid()==b)
+    g.wait_for_timeout(12000)
+    g.get_by_text("Losses and surrender",exact=True).click()
+    g.get_by_role("button",name="Eliminated",exact=True).last.click()
+    g.get_by_role("checkbox",name="All of this player’s robots are removed, or the player surrenders.").check();g.get_by_role("button",name="Confirm",exact=True).click()
+    g.wait_for_timeout(12500)
+    def current_report():
+        return p.evaluate("""async()=>{const r=await fetch('/api/public-routes/views',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'report',period:'today'})});if(!r.ok)throw Error(await r.text());return r.json();}""")
+    r=current_report()
+    # Report caching is 30 seconds; poll without mutating server state.
+    for _ in range(8):
+        if r["current"]["completed"]==1:break
+        g.wait_for_timeout(5000);r=current_report()
+    check("Production report deduplicates reload and settles active battle",r["current"]["starts"]==1 and r["current"]["completed"]==1 and r["current"]["resumed"]==1 and r["live"]["battles"]==0 and r["current"]["avgBattleSeconds"]>0)
+    check("No persistent visitor tracking ID or player cookies",g.evaluate("localStorage.getItem('ts-analytics-visitor-v1')===null && document.cookie===''") and not player.cookies())
+    check("Unavailable retention not fabricated",r["current"]["returning"] is None and r["current"]["newVisitors"] is None and r["retention"]==[])
+    check("No browser runtime errors",not errors)
+    ctx.close();player.close();browser.close()

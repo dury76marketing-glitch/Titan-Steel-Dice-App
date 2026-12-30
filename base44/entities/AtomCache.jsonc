@@ -1,0 +1,49 @@
+{
+  "name": "AtomCache",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Hash of the normalised question plus language."
+    },
+    "language": {
+      "type": "string"
+    },
+    "answer": {
+      "type": "string"
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    }
+  },
+  "required": [
+    "key",
+    "language",
+    "answer"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

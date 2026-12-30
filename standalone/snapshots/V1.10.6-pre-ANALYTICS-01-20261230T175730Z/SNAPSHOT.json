@@ -1,0 +1,135 @@
+{
+  "release": "TITAN STEEL ANALYTICS-01 VIEWS + ATOM-05",
+  "taken_utc": "2026-12-30T17:57:30.791Z",
+  "baseline": {
+    "file": "titan-steel-roll (2).zip",
+    "sha256": "f39df75078b7f21b66c231370308e1b3fcefa60acfe466040bd4e26b49c8ea13"
+  },
+  "entries": [
+    {
+      "path": "base44/entities/ViewsAttempt.jsonc",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "base44/entities/ViewsBatch.jsonc",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "base44/entities/ViewsExpense.jsonc",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "base44/entities/ViewsPin.jsonc",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "base44/entities/ViewsRevocation.jsonc",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "src/analytics/Consent.jsx",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "src/analytics/Views.jsx",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "src/analytics/battle.js",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "src/analytics/client.js",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "src/analytics/model.js",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "src/analytics/server.js",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "src/analytics/views.css",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "src/atom/helpTree.js",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "src/components/titan/AskAtom.jsx",
+      "original_sha256": "2a89f6fbcd10d1dd5eab92944ec004afad1bc730d1aa8245278dd7a145283341",
+      "action": "replace"
+    },
+    {
+      "path": "src/components/titan/LearnMode.jsx",
+      "original_sha256": "7b60fa446f44c1ca9cc596853e85d48bec8d1749b2eed9c07191048241082668",
+      "action": "replace"
+    },
+    {
+      "path": "src/components/titan/TitanApp.jsx",
+      "original_sha256": "470172ea3d9b7eff55cf7cc4da9d71fbf8733e1305289616927b97fed55deec2",
+      "action": "replace"
+    },
+    {
+      "path": "src/components/titan/atom.css",
+      "original_sha256": "19defa87342697b10bf3d5992b74f087bc76c7d4ad64fc66b4b3a48e44480588",
+      "action": "replace"
+    },
+    {
+      "path": "src/routes/api/public-routes/views.js",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "src/routes/views.jsx",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "standalone/CHANGELOG.md",
+      "original_sha256": "7342d09dbe69d171d027570b652b9cbfc5b60421c03997d3fe251e27d2d3cd76",
+      "action": "replace"
+    },
+    {
+      "path": "standalone/tests/analytics01.test.js",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "standalone/tests/analytics_browser.py",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "standalone/tests/atomHelp.test.js",
+      "original_sha256": null,
+      "action": "create"
+    },
+    {
+      "path": "standalone/tests/atomText.test.js",
+      "original_sha256": "5754977d8e3addcc86a9a4021584c2e48388cffa77a9679fa4908f3a62839c74",
+      "action": "replace"
+    },
+    {
+      "path": "standalone/tests/i18n.test.js",
+      "original_sha256": "ffc02fdec84fb0be91eeabdd3f0e1aaa565028dc639e8f061f370700815dd677",
+      "action": "replace"
+    }
+  ]
+}

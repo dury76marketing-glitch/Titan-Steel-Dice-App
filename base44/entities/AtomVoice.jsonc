@@ -1,0 +1,68 @@
+{
+  "name": "AtomVoice",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "SHA-256 of rulebook version, voice revision, profile revision, locale and exact answer text."
+    },
+    "locale": {
+      "type": "string"
+    },
+    "faq_id": {
+      "type": "string",
+      "description": "Reviewed answer this clip speaks, when it came from one."
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Private storage reference for the generated clip."
+    },
+    "mime": {
+      "type": "string"
+    },
+    "bytes": {
+      "type": "number"
+    },
+    "expires": {
+      "type": "string",
+      "description": "ISO timestamp after which the clip must not be served."
+    },
+    "voice_revision": {
+      "type": "string"
+    },
+    "profile_revision": {
+      "type": "string"
+    },
+    "rulebook_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "key",
+    "locale",
+    "file_uri",
+    "expires"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
