@@ -25,7 +25,7 @@ import AskAtom from "./AskAtom.jsx";
 import { useLang } from "../../i18n/index.js";
 import { stopAudio, useAudio, useRollSounds } from "./useAudio.js";
 const manualLabels = {
-  en: "Download player manual", nl: "Spelershandleiding downloaden",
+  en: "Download Player Manual", nl: "Spelershandleiding downloaden",
   de: "Spielanleitung herunterladen", fr: "Télécharger le manuel du joueur",
   es: "Descargar el manual del jugador", it: "Scarica il manuale del giocatore",
   pt: "Descarregar o manual do jogador", pl: "Pobierz instrukcję gry",
@@ -42,7 +42,6 @@ function ManualDownload({lang}) {
         <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
       </svg>
       <span>{manualLabels[lang] || manualLabels.en}</span>
-      <small dir="ltr" style={{color:"#a7eaff"}}>English PDF · v1.24 · 11.1 MB</small>
     </a>
   );
 }
