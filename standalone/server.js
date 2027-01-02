@@ -18,7 +18,7 @@ const enabled=process.env.ANALYTICS_ENABLED!=="false",publicOrigin=process.env.P
 const trustRailway=Boolean(process.env.RAILWAY_ENVIRONMENT_ID)&&process.env.VIEWS_TRUST_RAILWAY_PROXY==="true";
 const lookup=await makeCountryLookup().catch(()=>{console.warn("Country database unavailable; recording Unknown");return ()=>"ZZ";});
 const manifest=JSON.parse(await readFile(resolve(root,"static-manifest.json"),"utf8"));
-const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".webp":"image/webp",".png":"image/png",".jpg":"image/jpeg",".svg":"image/svg+xml",".json":"application/json",".ico":"image/x-icon",".mp3":"audio/mpeg",".wav":"audio/wav"};
+const types={".pdf":"application/pdf",".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".webp":"image/webp",".png":"image/png",".jpg":"image/jpeg",".svg":"image/svg+xml",".json":"application/json",".ico":"image/x-icon",".mp3":"audio/mpeg",".wav":"audio/wav"};
 const send=(res,status,type,body,cache="no-store")=>{res.writeHead(status,{"content-type":type,"cache-control":cache,"x-content-type-options":"nosniff","referrer-policy":"same-origin"});res.end(body);};
 const reply=(res,status,error)=>send(res,status,"application/json",JSON.stringify({error}));
 function accepts(header,encoding){const values=String(header||"").split(",").map(x=>x.trim().split(";"));const one=values.find(([k])=>k===encoding)||values.find(([k])=>k==="*");return Boolean(one)&&!(one.slice(1).some(x=>/^\s*q\s*=\s*0(?:\.0*)?\s*$/.test(x)));}
@@ -51,6 +51,7 @@ const server=createServer(async(req,res)=>{
   const etag=encoding?entry.etag.slice(0,-1)+"-"+encoding+'"':entry.etag;
   const cache=html?"no-store":path.startsWith("/assets/")?"public, max-age=31536000, immutable":"public, max-age=86400, s-maxage=604800, stale-while-revalidate=3600";
   const headers={"content-type":types[extname(file)]||"application/octet-stream","cache-control":cache,"x-content-type-options":"nosniff","referrer-policy":"same-origin",etag,"vary":"Accept-Encoding"};
+  if(path==="/Titan_Steel_Player_Rulebook_v1.24_EN.pdf")headers["Content-Disposition"]='attachment; filename="Titan_Steel_Player_Rulebook_v1.24_EN.pdf"';
   if(isViews)headers["X-Robots-Tag"]="noindex, nofollow";
   if(!html&&String(req.headers["if-none-match"]||"").split(",").map(x=>x.trim()).includes(etag)){res.writeHead(304,headers);return res.end();}
   if(encoding)headers["content-encoding"]=encoding;

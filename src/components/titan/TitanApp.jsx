@@ -24,6 +24,29 @@ import SoundSwitch from "./SoundSwitch.jsx";
 import AskAtom from "./AskAtom.jsx";
 import { useLang } from "../../i18n/index.js";
 import { stopAudio, useAudio, useRollSounds } from "./useAudio.js";
+const manualLabels = {
+  en: "Download player manual", nl: "Spelershandleiding downloaden",
+  de: "Spielanleitung herunterladen", fr: "Télécharger le manuel du joueur",
+  es: "Descargar el manual del jugador", it: "Scarica il manuale del giocatore",
+  pt: "Descarregar o manual do jogador", pl: "Pobierz instrukcję gry",
+  sv: "Ladda ner spelreglerna", da: "Hent spillereglerne",
+  nb: "Last ned spillereglene", tr: "Oyuncu kılavuzunu indir",
+  el: "Λήψη εγχειριδίου παίκτη", ar: "تنزيل دليل اللاعب"
+};
+
+function ManualDownload({lang}) {
+  return (
+    <a className="ts-btn" href={`${import.meta.env.BASE_URL || "/"}Titan_Steel_Player_Rulebook_v1.24_EN.pdf`} download
+       style={{textDecoration:"none", flexWrap:"wrap", textAlign:"center", minHeight:52}}>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#76e6ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+      </svg>
+      <span>{manualLabels[lang] || manualLabels.en}</span>
+      <small dir="ltr" style={{color:"#a7eaff"}}>English PDF · v1.24 · 11.1 MB</small>
+    </a>
+  );
+}
+
 const MODE_KEY="titan-steel-view";
 function initialMode(){try{const m=sessionStorage.getItem(MODE_KEY);return ["expert","learn","rules"].includes(m)?m:"choose";}catch{return "choose";}}
 export default function TitanApp() {
@@ -75,9 +98,10 @@ export default function TitanApp() {
         <button className="ts-panel ts-mode-card" onClick={()=>switchMode("learn","list")}><strong>{t("welcome.learnTitle")}</strong><span>{learningCopy[3]}</span><span className="ts-btn">{t("welcome.learnCta")}</span></button>
         <button className="ts-panel ts-mode-card" onClick={()=>switchMode("expert")}><span className="ts-label">{t("welcome.expertLabel")}</span><strong>{t("welcome.expertTitle")}</strong><span>{t("welcome.expertText")}</span><span className="ts-btn">{t("welcome.expertCta")}</span></button>
         <button className="ts-btn is-quiet" onClick={()=>switchMode("rules")}>{t("welcome.rulesCta")}</button>
+        <ManualDownload lang={lang}/>
       </main>}
       {mode==="learn"&&<LearnMode entry={learnEntry} onExpert={()=>switchMode("expert")}/>}
-      {mode==="rules"&&<main className="ts-training"><RulesPanel/></main>}
+      {mode==="rules"&&<main className="ts-training"><ManualDownload lang={lang}/><RulesPanel/></main>}
       {mode==="expert"&&<main className="ts-main">
         <Notices status={status} busy={busy} assetsFailed={assets.failed} onFresh={startFresh} onReload={reload} onIsolate={isolate} />
         {resumeGate && storageReady && <section className="ts-panel ts-wide ts-resume-gate" aria-label={t("setup.title")}>
