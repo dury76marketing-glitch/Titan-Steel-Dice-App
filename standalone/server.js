@@ -49,14 +49,22 @@ const server=createServer(async(req,res)=>{
   const encoding=entry.br&&accepts(req.headers["accept-encoding"],"br")?"br":entry.gzip&&accepts(req.headers["accept-encoding"],"gzip")?"gzip":null;
   const suffix=encoding==="br"?".br":encoding==="gzip"?".gz":"";
   const etag=encoding?entry.etag.slice(0,-1)+"-"+encoding+'"':entry.etag;
-  const cache=html?"no-store":path.startsWith("/assets/")?"public, max-age=31536000, immutable":"public, max-age=86400, s-maxage=604800, stale-while-revalidate=3600";
+  const manual=path==="/Titan_Steel_Player_Rulebook_v1.24_EN.pdf";
+  const cache=manual?"private, no-store":html?"no-store":path.startsWith("/assets/")?"public, max-age=31536000, immutable":"public, max-age=86400, s-maxage=604800, stale-while-revalidate=3600";
   const headers={"content-type":types[extname(file)]||"application/octet-stream","cache-control":cache,"x-content-type-options":"nosniff","referrer-policy":"same-origin",etag,"vary":"Accept-Encoding"};
-  if(path==="/Titan_Steel_Player_Rulebook_v1.24_EN.pdf")headers["Content-Disposition"]='attachment; filename="Titan_Steel_Player_Rulebook_v1.24_EN.pdf"';
+  if(manual)headers["Content-Disposition"]='attachment; filename="Titan_Steel_Player_Rulebook_v1.24_EN.pdf"';
   if(isViews)headers["X-Robots-Tag"]="noindex, nofollow";
-  if(!html&&String(req.headers["if-none-match"]||"").split(",").map(x=>x.trim()).includes(etag)){res.writeHead(304,headers);return res.end();}
+  if(!manual&&!html&&String(req.headers["if-none-match"]||"").split(",").map(x=>x.trim()).includes(etag)){res.writeHead(304,headers);return res.end();}
   if(encoding)headers["content-encoding"]=encoding;
   headers["content-length"]=encoding==="br"?entry.br:encoding==="gzip"?entry.gzip:entry.size;
   res.writeHead(200,headers);if(req.method==="HEAD")return res.end();await pipeline(createReadStream(file+suffix),res);
+  if(manual && enabled && res.writableFinished && store.recordDownload &&
+     !/prefetch|prerender/i.test([req.headers.purpose,req.headers["sec-purpose"]].join(" "))){
+    try {
+      const source=identifySource(req,{trustRailway});
+      await store.recordDownload(source.trusted||!process.env.RAILWAY_ENVIRONMENT_ID?lookup(source.ip):"ZZ");
+    } catch { console.warn("Manual download counter unavailable"); }
+  }
  }catch(e){if(!res.headersSent)reply(res,e?.code==="ENOENT"?404:503,e?.code==="ENOENT"?"Not found":"Service unavailable");else res.destroy();}
 });
 server.requestTimeout=15000;server.headersTimeout=10000;

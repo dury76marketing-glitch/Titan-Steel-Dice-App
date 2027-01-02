@@ -55,7 +55,8 @@ async function metrics(db,expenses,a,b,cutoff,now){
 }
 export async function postgresReport(db,expenses,period,now,from,to){
  const first=(await db.query("SELECT at FROM ts_views_events ORDER BY at LIMIT 1")).rows[0]?.at;
- const earliest=[day(now),...(first!=null?[day(Number(first))]:[]),...expenses.map(e=>e.date)].sort()[0];
+ const firstDownload=(await db.query("SELECT min(d)::text AS d FROM ts_manual_downloads")).rows[0]?.d;
+ const earliest=[day(now),firstDownload||day(now),...(first!=null?[day(Number(first))]:[]),...expenses.map(e=>e.date)].sort()[0];
  const range=rangeFor(period,now,from,to,earliest),partial=range.to===day(now)&&period!=="all",aligned=diff(range.from,range.to)===diff(range.prevFrom,range.prevTo);
  // On a transition day the same wall clock is not necessarily the same elapsed
  // interval. Count the current period chronologically, but withhold growth.
@@ -70,5 +71,8 @@ export async function postgresReport(db,expenses,period,now,from,to){
  const [dauStart]=await bounds(db,day(now),day(now),null,now),[wauStart]=await bounds(db,shift(day(now),-6),day(now),null,now),[mauStart]=await bounds(db,shift(day(now),-29),day(now),null,now);
  const live=(await db.query(`WITH active AS (SELECT * FROM ts_views_presence WHERE at >= $1),active_battles AS (SELECT b.* FROM ts_views_battles b WHERE b.complete_at IS NULL AND b.replaced_at IS NULL AND b.battle_key IN (SELECT battle_key FROM active)), countries AS (SELECT country,count(*)::int AS count FROM (SELECT DISTINCT ON(visitor) visitor,country FROM active ORDER BY visitor,at DESC) a GROUP BY country)
  SELECT (SELECT count(DISTINCT visitor) FROM active)::int AS visitors,(SELECT count(*) FROM active_battles)::int AS battles,coalesce((SELECT sum(jsonb_array_length(battle->'editions')) FROM active_battles),0)::int AS participants,(SELECT count(DISTINCT visitor) FROM ts_views_visitor_days WHERE first_at >= $2)::int AS dau,(SELECT count(DISTINCT visitor) FROM ts_views_visitor_days WHERE first_at >= $3)::int AS wau,(SELECT count(DISTINCT visitor) FROM ts_views_visitor_days WHERE first_at >= $4)::int AS mau,coalesce((SELECT jsonb_object_agg(country,count) FROM countries),'{}') AS countries`,[now-LIVE_MS,dauStart,wauStart,mauStart])).rows[0];
- return {range,current,previous,changes,today,live,retention:[],expenses:expenses.filter(e=>e.date>=range.from&&e.date<=range.to).map(({id,date,category,cents,note})=>({id,date,category,cents,note})),since:earliest,asOf:now};
+ const downloads=await db.query(`SELECT country,sum(downloads) AS n FROM ts_manual_downloads
+   WHERE d BETWEEN $1::date AND $2::date GROUP BY country ORDER BY n DESC,country`,[range.from,range.to]);
+ const manualDownloads=downloads.rows.map(row=>[row.country,Number(row.n)]);
+ return {manualDownloads,range,current,previous,changes,today,live,retention:[],expenses:expenses.filter(e=>e.date>=range.from&&e.date<=range.to).map(({id,date,category,cents,note})=>({id,date,category,cents,note})),since:earliest,asOf:now};
 }

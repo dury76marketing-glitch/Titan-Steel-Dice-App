@@ -8,6 +8,9 @@ import {postgresReport} from "./postgres-report.js";
 const tables=new Set(["ViewsPin","ViewsAttempt","ViewsExpense","ViewsRevocation","ViewsConfig"]);
 const fields=new Set(["at","visitor","session","id","key","nonce"]);
 const ddl=`
+CREATE TABLE IF NOT EXISTS ts_manual_downloads (
+ d date NOT NULL, country text NOT NULL, downloads bigint NOT NULL, PRIMARY KEY(d,country)
+);
 CREATE TABLE IF NOT EXISTS ts_views_records(kind text NOT NULL,id text NOT NULL,at bigint NOT NULL,body jsonb NOT NULL, PRIMARY KEY(kind,id));
 CREATE INDEX IF NOT EXISTS ts_views_records_at ON ts_views_records(kind,at);
 CREATE INDEX IF NOT EXISTS ts_views_records_nonce ON ts_views_records(kind,(body->>'nonce'));
@@ -123,6 +126,9 @@ export async function openPostgresStore({connectionString, dataDir, migrateSQLit
     }
     const remaining=Number((await c.query("SELECT count(*) FROM ts_views_events WHERE at<$1",[cutoff])).rows[0].count);await c.query("COMMIT");return {deleted:deleted.length,remaining};
    }catch(e){await c.query("ROLLBACK");throw e;}finally{c.release();}},
+   recordDownload:country=>pool.query(`INSERT INTO ts_manual_downloads(d,country,downloads)
+    VALUES ((now() AT TIME ZONE 'Europe/Amsterdam')::date,$1,1)
+    ON CONFLICT(d,country) DO UPDATE SET downloads=ts_manual_downloads.downloads+1`,[country]),
    health:()=>pool.query("SELECT 1"),
    async cleanAuth(now=Date.now()){await pool.query("DELETE FROM ts_views_records WHERE kind IN ('ViewsAttempt','ViewsRevocation') AND at<$1",[now-86400000]);await pool.query("DELETE FROM ts_views_presence WHERE at<$1",[now-86400000]);},
    async close(){closed=true;if(timer){clearTimeout(timer);timer=null;}while(writing||queue.length){if(!writing)await flush();else await new Promise(r=>setTimeout(r,10));}await pool.end();}

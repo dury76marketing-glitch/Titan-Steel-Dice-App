@@ -47,6 +47,8 @@ export default function Views(){
 }
 function Dashboard({report:r,update,setError}){
  const c=r.current,l=r.live, entries=Object.entries(c.daily).sort(([a],[b])=>a.localeCompare(b)), formatDaily=entries.map(([d,x])=>[d,x.visits]);
+ const downloads=r.manualDownloads;
+ const totalDownloads=downloads?.reduce((sum,[,count])=>sum+count,0);
  const dailyCsv=()=>exportFile("titan-daily",[["Date","Visits","Observed page loads","Battles started","Battles completed","Observed peak"],...entries.map(([d,x])=>[d,x.visits,x.users,x.starts,x.completed,x.peak])]);
  const summaryCsv=()=>exportFile("titan-summary",[["Metric","Current","Previous","Change","Percent"],["Period",r.range.from+" to "+r.range.to,r.range.comparable?r.range.prevFrom+" to "+r.range.prevTo:"Not comparable"],["Prior local cutoff","",r.range.previousCutoff||"End of day"],["Comparison basis","Observed page loads, not people; expenses are date-based"],...Object.entries(labels).map(([k,v])=>[k==="cents"?v+" (EUR cents)":v,c[k],r.range.comparable?r.previous[k]:null,r.changes[k]?.absolute,r.changes[k]?.percent]),["Expense per visit (EUR cents)",c.costPerVisit],["Expense per page load (EUR cents)",c.costPerUser],["Expense per completed battle (EUR cents)",c.costPerBattle],["Data begins",r.since]]);
  const breakdownCsv=()=>exportFile("titan-breakdowns",[["Category","Value","Count / EUR cents"],...Object.entries(c.breakdown).flatMap(([k,x])=>Object.entries(x).map(([v,n])=>[k,v,n]))]);
@@ -58,6 +60,19 @@ function Dashboard({report:r,update,setError}){
  <section className="views-panel"><h2>Unit economics</h2><div className="views-grid"><Stat label="Expense / visit" value={euro(c.costPerVisit)}/><Stat label="Expense / page load" value={euro(c.costPerUser)}/><Stat label="Expense / completed battle" value={euro(c.costPerBattle)}/></div></section>
  <div className="views-actions"><button onClick={summaryCsv}>Export summary CSV</button><button onClick={dailyCsv}>Export daily CSV</button><button onClick={()=>exportFile("titan-monthly",[["Month","Visits","Observed page loads","Battles started","Battles completed"],...Object.keys(c.monthly).sort().map(m=>[m,c.monthly[m],c.monthlyUsers[m],c.monthlyBattleStarts[m],c.monthlyBattleCompleted[m]])])}>Export monthly CSV</button><button onClick={breakdownCsv}>Export breakdowns CSV</button><button onClick={()=>exportFile("titan-heatmap",[["Day",...Array.from({length:24},(_,i)=>i)],...c.heat.map((row,i)=>[["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i],...row])])}>Export time CSV</button></div>
  <div className="views-charts"><Bars title="Visits by day" entries={formatDaily}/><Bars title="Observed page loads by day" entries={entries.map(([d,x])=>[d,x.users])}/><Bars title="Battles started by day" entries={entries.map(([d,x])=>[d,x.starts])}/><Bars title="Battles completed by day" entries={entries.map(([d,x])=>[d,x.completed])}/><Bars title="Monthly visits" entries={Object.entries(c.monthly).sort()}/><Bars title="Monthly observed page loads" entries={Object.entries(c.monthlyUsers).sort()}/><Bars title="Monthly battle starts" entries={Object.entries(c.monthlyBattleStarts).sort()}/><Bars title="Monthly completed battles" entries={Object.entries(c.monthlyBattleCompleted).sort()}/><Bars title="Visits by hour (Amsterdam)" entries={c.hours.map((x,i)=>[String(i).padStart(2,"0")+":00",x])}/><Bars title="Visits by weekday" entries={c.heat.map((row,i)=>[["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][i],row.reduce((a,b)=>a+b,0)])}/><section className="views-panel"><h2>Visits by weekday and hour</h2><div className="views-table"><table className="views-heat"><thead><tr><th>Day</th>{c.hours.map((_,i)=><th key={i}>{i}</th>)}</tr></thead><tbody>{c.heat.map((row,i)=><tr key={i}><th>{["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]}</th>{row.map((n,j)=><td key={j} style={{background:"rgba(20,184,166,"+(0.05+0.85*n/maxHeat)+")"}} title={n+" visits"}>{n}</td>)}</tr>)}</tbody></table></div></section></div>
+ {downloads && <section className="views-panel">
+   <h2>Player manual downloads</h2>
+   <div className="views-grid">
+     <Stat label="Downloads in selected period" value={num(totalDownloads)}/>
+     <Stat label="Countries identified" value={num(downloads.filter(([code])=>code!=="ZZ").length)}/>
+   </div>
+   <p>Tracking began 2 January 2027. Completed PDF transfers include repeat and direct downloads. Countries are approximate.</p>
+   {totalDownloads>0 ? <>
+    <div className="views-table"><table><thead><tr><th>Country</th><th>Downloads</th><th>Share</th></tr></thead>
+    <tbody>{downloads.map(([code,n])=><tr key={code}><td>{countryName(code)}</td><td>{num(n)}</td><td>{(100*n/totalDownloads).toFixed(1)}%</td></tr>)}</tbody></table></div>
+    <button onClick={()=>exportFile("titan-manual-downloads",[["From","To","Country code","Country","Downloads"],...downloads.map(([code,n])=>[r.range.from,r.range.to,code,countryName(code),n])])}>Download CSV</button>
+   </> : <p>No downloads recorded for this period.</p>}
+ </section>}
  <section className="views-panel"><h2>Visitors by country</h2><p>Approximate country of network connection, not nationality or identity. VPNs and proxies can affect accuracy. Historical records without geolocation and unresolved addresses appear as Unknown.</p>
  <div className="views-grid"><Stat label="Countries in selected period" value={num(Object.keys(c.breakdown.country||{}).filter(x=>x!=="ZZ").length)}/><Stat label="Unresolved page loads" value={num(c.breakdown.country?.ZZ||0)}/></div>
  <Bars title="Top countries · selected period" entries={Object.entries(c.breakdown.country||{}).filter(([code])=>code!=="ZZ").sort((a,b)=>b[1]-a[1]).slice(0,20).map(([code,n])=>[countryName(code),n])}/>
