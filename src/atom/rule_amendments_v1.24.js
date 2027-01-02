@@ -3,10 +3,10 @@ export default {
  "source": {
   "title": "Titan Steel Player Rulebook Customer Edition",
   "version": "1.24",
-  "filename": "Titan_Steel_Rulebook_v1.24_Customer_Edition.pdf",
+  "filename": "Titan_Steel_Rulebook_v1.24_Customer_Edition_URL_Corrected.pdf",
   "pages": 43,
-  "sha256": "172aab406108c596e24ea5a6fb79af9d128be0c8ff2bfb8365beec5e01f3f1cd",
-  "size_bytes": 58873795
+  "sha256": "20d9cc942d8bfe3885a898b3bba73b3ebc5179f2123e731a874050ac8a3ff5d0",
+  "size_bytes": 59050404
  },
  "scope": "Authoritative V1.24 Ring-Out synchronization and dependent rules; not a verified line-by-line V1.23 diff.",
  "rules": [

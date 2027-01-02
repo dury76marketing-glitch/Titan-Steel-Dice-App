@@ -1,12 +1,11 @@
 // Single active rulebook registry. Customer Edition V1.24 is the only authority.
-// Source: Titan_Steel_Rulebook_v1.24_Customer_Edition.pdf (43 pages).
+// Source: Titan_Steel_Rulebook_v1.24_Customer_Edition_URL_Corrected.pdf (43 pages).
 import SOURCE from "./rulebook_v1.24.js";
 import AMENDMENTS from "./rule_amendments_v1.24.js";
 
 export const RULEBOOK_VERSION = "1.24";
 export const APP_VERSION = "1.7.2";
-export const RULEBOOK_SHA256 =
-  "172aab406108c596e24ea5a6fb79af9d128be0c8ff2bfb8365beec5e01f3f1cd";
+export const RULEBOOK_SHA256 = SOURCE.source.sha256;
 
 // One indexed record per PDF page: v1.24-p01 … v1.24-p43.
 export const RULEBOOK = {

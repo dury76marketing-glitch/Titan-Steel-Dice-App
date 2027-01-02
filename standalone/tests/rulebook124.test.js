@@ -16,7 +16,7 @@ test("R01 one active registry: version 1.24, app 1.7.2, manifest hash", () => {
   assert.equal(RULEBOOK.version, "1.24");
   assert.equal(RULEBOOK_VERSION, "1.24");
   assert.equal(APP_VERSION, "1.7.2");
-  assert.equal(RULEBOOK_SHA256, "172aab406108c596e24ea5a6fb79af9d128be0c8ff2bfb8365beec5e01f3f1cd");
+  assert.equal(RULEBOOK_SHA256, "20d9cc942d8bfe3885a898b3bba73b3ebc5179f2123e731a874050ac8a3ff5d0");
   assert.match(RULEBOOK.source.filename, /v1\.24/);
 });
 
@@ -125,4 +125,17 @@ test("R10 Atom prompt is V1.24, bounded and quote-validated", () => {
   const quote = page.text.trim().replace(/\s+/g, " ").slice(0, 60);
   assert.ok(validateAnswer({ supported: true, answer: "A legal Push may ring it out.", evidence: [{ page: page.page, quote }] }, request.sources));
   assert.equal(validateAnswer({ supported: true, answer: "Invented.", evidence: [{ page: page.page, quote: "this text is not in the rulebook at all" }] }, request.sources), null);
+});
+test("Atom cites the corrected Dice App page in every launch language", async () => {
+  const {helpAnswer,helpPage} = await import("../../src/atom/helpTree.js");
+  const {LAUNCH_LOCALES} = await import("../../src/i18n/languages.js");
+  const url = "https://titan-steel-dice-app-production.up.railway.app";
+  assert.ok(RULEBOOK.pages[5].native_text.includes(url));
+  for (const lang of LAUNCH_LOCALES) {
+    assert.ok(helpAnswer(lang,"dice").pages.includes(6),lang);
+    const page = helpPage(lang,6);
+    assert.ok(page.text.includes(url),lang);
+    assert.doesNotMatch(page.text,/free-aps|when available/i);
+  }
+  assert.match(helpAnswer("en","ringout").answer,/eliminates/i);
 });
