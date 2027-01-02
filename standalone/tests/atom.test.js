@@ -4,9 +4,9 @@ import {RULEBOOK} from "../../src/atom/rulebook.js";
 import {FAQ} from "../../src/atom/faq.js";
 import {lookup,searchPages,pageByNumber} from "../../src/atom/knowledge.js";
 import {answerAtom,buildRequest,validateAnswer} from "../../src/atom/answerServer.js";
-test("all 43 physical pages present, source evidence retained",()=>{
- assert.equal(RULEBOOK.version,"1.24");assert.equal(RULEBOOK.pages.length,43);
- assert.deepEqual(RULEBOOK.pages.map(p=>p.page),Array.from({length:43},(_,i)=>i+1));
+test("all 44 physical pages present, source evidence retained",()=>{
+ assert.equal(RULEBOOK.version,"1.24");assert.equal(RULEBOOK.pages.length,44);
+ assert.deepEqual(RULEBOOK.pages.map(p=>p.page),Array.from({length:44},(_,i)=>i+1));
  assert.ok(RULEBOOK.pages.every(p=>p.title&&p.text.length>100));
  assert.match(pageByNumber(35).text,/2 tokens/);assert.match(pageByNumber(35).text,/4 tokens/);
 });

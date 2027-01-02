@@ -9,7 +9,7 @@ import content from "./content/pages/index.js";
 const EN_PAGES = RULEBOOK.pages;
 
 /** Localized title and body for one page, or null so the caller keeps English. */
-export function pageCopy(locale, number) {
+export function searchCopy(locale, number) {
   const entry = content[locale]?.pages?.[number];
   if (!entry) return null;
   const text = typeof entry.text === "string" ? entry.text.trim() : "";
@@ -22,16 +22,23 @@ export function pageFor(locale, number) {
   const source = EN_PAGES.find((p) => p.page === number);
   if (!source) return null;
   const copy = pageCopy(locale, number);
-  return { ...source, title: copy?.title || source.title, text: copy?.text || source.text };
+  return { ...source, title: copy?.title || searchCopy(locale,number)?.title || source.title, text: copy?.text || source.text };
 }
 
-/** Honest per-locale page coverage: delivered page bodies over the 43 required. */
+/** Honest per-locale page coverage: delivered page bodies over the 44 required. */
 export function pageCoverage() {
   return Object.entries(content).map(([lang, entry]) => {
     const filled = EN_PAGES.filter((p) => {
+      if (!pageCopy(lang,p.page)) return false;
       const text = entry?.pages?.[p.page]?.text;
       return typeof text === "string" && text.trim();
     }).length;
     return { lang, pages: filled, required: EN_PAGES.length, complete: filled === EN_PAGES.length };
   });
+}
+// Previous translations still supply search terms. Cite the revised English
+// source on materially changed pages until their translations are reviewed.
+export function pageCopy(locale,number){
+  if([2,3,4,5,6,7,9,40,44].includes(Number(number)))return null;
+  return searchCopy(locale,number);
 }

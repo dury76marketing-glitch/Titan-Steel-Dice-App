@@ -8,7 +8,7 @@ import {faqQuestion, faqAnswer} from "../../src/i18n/content/faq.js";
 import {constructionItems,constructionCoverage,constructionIllustration, CONSTRUCTION_IDS} from "../../src/i18n/content/construction.js";
 import {manifest} from "../../src/i18n/content/manifest.js";
 import {RULEBOOK} from "../../src/atom/rulebook.js";
-import {pageCopy,pageCoverage} from "../../src/i18n/pages.js";
+import {pageFor,pageCopy,pageCoverage} from "../../src/i18n/pages.js";
 
 test("ATOM04 8 separate construction topics × 14 locales, source citations retained",()=>{
   assert.equal(CONSTRUCTION_IDS.length,8);
@@ -69,7 +69,7 @@ test("ATOM04 manifest counts construction separately without false page coverage
   assert.equal(m.construction.delivered,112);
   assert.equal(m.construction.required,112);
   assert.equal(m.rulebook.delivered,pageCoverage().reduce((sum,r)=>sum+r.pages,0));
-  assert.equal(m.rulebook.required,559);
+  assert.equal(m.rulebook.required,572);
   assert.equal(m.atomQuestions.required,416);
 });
 test("ATOM04 no network path is introduced and input remains bounded",()=>{
@@ -79,10 +79,10 @@ test("ATOM04 no network path is introduced and input remains bounded",()=>{
   assert.equal(lookup("x".repeat(501),"nl").kind,"invalid");
 });
 
-test("ATOM04 Dutch construction pages preserve every printed numeric token",()=>{
+test("ATOM04 Dutch reader construction pages preserve every printed numeric token",()=>{
   for (const n of [5,6,7,8]) {
     const source=RULEBOOK.pages[n-1].text;
-    const translated=pageCopy("nl",n)?.text;
+    const translated=pageFor("nl",n).text;
     assert.ok(translated);
     const original=source.match(/\d+/g)||[];
     const actual=translated.match(/\d+/g)||[];

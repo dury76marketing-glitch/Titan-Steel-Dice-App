@@ -55,7 +55,7 @@ test("X04 every reviewed answer resolves locally with its cited pages", () => {
     const answer = lookup(f.question);
     assert.equal(answer.kind, "verified", `${f.id} must answer from the local edition`);
     assert.equal(answer.faqId, f.id);
-    assert.ok(answer.pages.length > 0 && answer.pages.every((n) => Number.isInteger(n) && n >= 1 && n <= 43));
+    assert.ok(answer.pages.length > 0 && answer.pages.every((n) => Number.isInteger(n) && n >= 1 && n <= 44));
   }
 });
 

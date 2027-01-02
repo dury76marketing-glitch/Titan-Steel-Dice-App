@@ -125,9 +125,9 @@ test("L8 the manifest reports exactly what shipped and claims nothing more", () 
   assert.deepEqual(m.lessons.missing.sort(), NON_ENGLISH.filter((c) => !content[c]).sort());
   assert.deepEqual(m.lessons.partial, []);
   assert.equal(m.source.pages, PAGE_TOTAL);
-  assert.equal(m.source.pages, 43);
+  assert.equal(m.source.pages, 44);
   assert.equal(m.rulebook.delivered, pageCoverage().reduce((n, r) => n + r.pages, 0));
-  assert.equal(m.rulebook.required, 43 * NON_ENGLISH.length);
+  assert.equal(m.rulebook.required, 44 * NON_ENGLISH.length);
   // Atom: every launch locale ships the 32 reviewed answers and their localized question text.
   assert.equal(m.atomQuestions.delivered, 32 * NON_ENGLISH.length);
   assert.equal(m.atomQuestions.answers, 32 * NON_ENGLISH.length);

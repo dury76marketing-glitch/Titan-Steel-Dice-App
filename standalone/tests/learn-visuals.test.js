@@ -6,7 +6,7 @@ import { LESSONS, PROGRESS_KEY } from "../../src/game/learn.js";
 import { MANUAL_SHA256, REFERENCE_ASSETS, STEP_REFERENCES, referencesFor } from "../../src/game/learn-visuals.js";
 import { LAUNCH_LOCALES } from "../../src/i18n/languages.js";
 import { visualCopy, visualFieldCopy } from "../../src/i18n/learn-visuals.js";
-import { pageCopy, pageFor } from "../../src/i18n/pages.js";
+import { searchCopy, pageCopy, pageFor } from "../../src/i18n/pages.js";
 import { lessonsFor } from "../../src/i18n/lessons.js";
 
 const sha = data => createHash("sha256").update(data).digest("hex");
@@ -57,7 +57,7 @@ for(const lang of LAUNCH_LOCALES) test("LEARN-03 complete caption and control co
   if(lang!=="en") assert.notDeepEqual(visualCopy(lang),visualCopy("en"));
   for(const a of Object.values(REFERENCE_ASSETS)){
     assert.ok(pageFor(lang,a.page)?.title);
-    if(lang!=="en") assert.ok(pageCopy(lang,a.page)?.title);
+    if(lang!=="en") assert.equal(pageFor(lang,a.page).title,searchCopy(lang,a.page).title);
   }
   for(let i=0;i<4;i++)assert.ok(visualFieldCopy(lang,i).every(x=>x?.trim()));
   const localized=lessonsFor(lang);

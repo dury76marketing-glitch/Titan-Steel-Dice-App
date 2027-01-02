@@ -3,7 +3,7 @@ import { RULEBOOK, RULE_AMENDMENTS, CROSS_REFERENCE_PAGES, RULEBOOK_VERSION } fr
 import { FAQ } from "./faq.js";
 import { faqQuestion, faqAnswer } from "../i18n/content/faq.js";
 import { constructionItems, constructionItem } from "../i18n/content/construction.js";
-import { pageCopy } from "../i18n/pages.js";
+import { searchCopy as pageCopy } from "../i18n/pages.js";
 import { atomMessage } from "../i18n/content/atom-messages.js";
 export const MAX_QUESTION = 500;
 export const RULEBOOK_IN_USE = RULEBOOK_VERSION;

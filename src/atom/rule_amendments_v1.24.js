@@ -1,12 +1,12 @@
-// GENERATED from rules/rule_amendments_v1.24.json (V1.7.2 package). Do not hand-edit.
+// Studio manual · 44 pages
 export default {
  "source": {
   "title": "Titan Steel Player Rulebook Customer Edition",
   "version": "1.24",
-  "filename": "Titan_Steel_Rulebook_v1.24_Customer_Edition_URL_Corrected.pdf",
-  "pages": 43,
-  "sha256": "20d9cc942d8bfe3885a898b3bba73b3ebc5179f2123e731a874050ac8a3ff5d0",
-  "size_bytes": 59050404
+  "filename": "Titan_Steel_Player_Manual.pdf",
+  "pages": 44,
+  "sha256": "3ca433290ea56f9812bb2b0eab603c695afc0a85953a42591bddc35fb64adda6",
+  "size_bytes": 59114269
  },
  "scope": "Authoritative V1.24 Ring-Out synchronization and dependent rules; not a verified line-by-line V1.23 diff.",
  "rules": [

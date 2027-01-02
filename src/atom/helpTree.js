@@ -5,7 +5,7 @@ import {constructionItem} from '../i18n/content/construction.js';
 import {pageFor} from '../i18n/pages.js';
 // Ten chapters, grouped by the official manual's subject matter. Each page has one home.
 export const HELP_TREE = [
- [[2,['start'],[1,2,9]]],
+ [[2,['start'],[1,2,9,44]]],
  [[5,['build','build-fold','build-markers','build-equipment'],[5]],[6,['build-print','build-tiles'],[6]],[8,['build-grid'],[8]]],
  [[3,[],[3]],[4,['edition'],[4,40,41,42]]],
  [[11,['ap'],[11]],[12,['move'],[12]]],

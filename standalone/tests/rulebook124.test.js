@@ -16,20 +16,20 @@ test("R01 one active registry: version 1.24, app 1.7.2, manifest hash", () => {
   assert.equal(RULEBOOK.version, "1.24");
   assert.equal(RULEBOOK_VERSION, "1.24");
   assert.equal(APP_VERSION, "1.7.2");
-  assert.equal(RULEBOOK_SHA256, "20d9cc942d8bfe3885a898b3bba73b3ebc5179f2123e731a874050ac8a3ff5d0");
-  assert.match(RULEBOOK.source.filename, /v1\.24/);
+  assert.equal(RULEBOOK_SHA256, "3ca433290ea56f9812bb2b0eab603c695afc0a85953a42591bddc35fb64adda6");
+  assert.equal(RULEBOOK.source.filename,"Titan_Steel_Player_Manual.pdf");
 });
 
-test("R02 43 nonempty unique sequential pages with provenance", () => {
-  assert.equal(PAGE_COUNT, 43);
-  assert.deepEqual(RULEBOOK.pages.map((p) => p.page), Array.from({ length: 43 }, (_, i) => i + 1));
-  assert.deepEqual(RULEBOOK.pages.map((p) => p.page_id), Array.from({ length: 43 }, (_, i) => `v1.24-p${String(i + 1).padStart(2, "0")}`));
+test("R02 44 nonempty unique sequential pages with provenance", () => {
+  assert.equal(PAGE_COUNT, 44);
+  assert.deepEqual(RULEBOOK.pages.map((p) => p.page), Array.from({ length: 44 }, (_, i) => i + 1));
+  assert.deepEqual(RULEBOOK.pages.map((p) => p.page_id), Array.from({ length: 44 }, (_, i) => `v1.24-p${String(i + 1).padStart(2, "0")}`));
   for (const p of RULEBOOK.pages) {
     assert.ok(p.title.length > 0, `title p${p.page}`);
     assert.ok(p.text.trim().length > 100, `text p${p.page}`);
     assert.equal(p.visual_reference, `visual_reference/page_${String(p.page).padStart(2, "0")}.webp`);
   }
-  assert.equal(new Set(RULEBOOK.pages.map((p) => p.text)).size, 43);
+  assert.equal(new Set(RULEBOOK.pages.map((p) => p.text)).size, 44);
 });
 
 test("R03 no V1.23 text survives in the active corpus", () => {
@@ -43,7 +43,7 @@ test("R04 amendments indexed and page-cited", () => {
   assert.equal(RULE_AMENDMENTS.length, 10);
   assert.deepEqual(RULE_AMENDMENTS.map((r) => r.id), ["RO-01", "RO-02", "RO-03", "RO-04", "RO-05", "RO-06", "RO-07", "RO-08", "SYNC-01", "SYNC-02"]);
   for (const r of RULE_AMENDMENTS) {
-    assert.ok(r.pages.length > 0 && r.pages.every((n) => Number.isInteger(n) && n >= 1 && n <= 43), r.id);
+    assert.ok(r.pages.length > 0 && r.pages.every((n) => Number.isInteger(n) && n >= 1 && n <= 44), r.id);
     assert.ok(r.summary.length > 40, r.id);
   }
   assert.match(RULE_AMENDMENTS[0].summary, /outer edge or corner/);
@@ -120,7 +120,7 @@ test("R10 Atom prompt is V1.24, bounded and quote-validated", () => {
   assert.match(request.system, /single authority/);
   assert.match(request.system, /never present a Hit as an automatic Ring-Out/);
   assert.ok(request.sources.length >= 1 && request.sources.length <= 14);
-  assert.ok(request.sources.every((s) => s.page >= 1 && s.page <= 43));
+  assert.ok(request.sources.every((s) => s.page >= 1 && s.page <= 44));
   const page = request.sources[0];
   const quote = page.text.trim().replace(/\s+/g, " ").slice(0, 60);
   assert.ok(validateAnswer({ supported: true, answer: "A legal Push may ring it out.", evidence: [{ page: page.page, quote }] }, request.sources));
